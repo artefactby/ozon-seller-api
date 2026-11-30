@@ -5,6 +5,26 @@
 Формат основан на [Keep a Changelog](https://keepachangelog.com/ru/1.1.0/),
 версии следуют [Semantic Versioning](https://semver.org/lang/ru/).
 
+## [0.25.2] - 2026-11-30
+
+Синхронизация снимка OpenAPI Seller API с обновлениями Ozon по состоянию на 30 ноября 2026.
+
+Пути: 497 → 497 (+0 / −0). Схемы: 2373 → 2373 (+0 / −0).
+Рантайм клиента не менялся (`http-methods` без изменений).
+
+### Changed
+
+- В примерах ответов хост `ir.ozone.ru` заменён на `ir-3.ozone.ru`. Запросы и ответы не менялись.
+  - `picture` у `/v1/description-category/attribute/values`;
+  - `primary_image` и `images` у `/v4/product/info/attributes`;
+  - `file_url` у `/v1/posting/fbs/package-label/get`;
+  - `file` у `/v1/report/info` и `/v1/report/list`.
+
+### Notes
+
+- Сверка с анонсом Ozon не проводилась.
+- Замена обратна описанной в 0.19.2: те же девять строк примеров возвращены к хосту `ir-3.ozone.ru`.
+
 ## [0.25.1] - 2026-11-26
 
 Синхронизация снимка OpenAPI Seller API с обновлениями Ozon от 25 ноября 2026.
