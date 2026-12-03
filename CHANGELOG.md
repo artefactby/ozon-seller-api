@@ -5,6 +5,30 @@
 Формат основан на [Keep a Changelog](https://keepachangelog.com/ru/1.1.0/),
 версии следуют [Semantic Versioning](https://semver.org/lang/ru/).
 
+## [0.26.0] - 2026-12-03
+
+Синхронизация снимка OpenAPI Seller API с обновлениями Ozon от 1 и 3 декабря 2026.
+
+Пути: 497 → 500 (+3 / −0). Схемы: 2373 → 2395 (+22 / −0).
+Рантайм клиента не менялся (`http-methods` без изменений).
+
+### Added
+
+- Бета-методы маркировки. В описаниях — ссылка на обсуждение в сообществе разработчиков. `gtin/add` и `gtin/delete` — только для продавцов из России и СНГ; у `gtin/add` есть ссылка на описание GTIN в Базе знаний.
+  - `POST /v1/product/marking/info/list` — информация о маркировке. Запрос: необязательные `cursor`, `skus` (`string[]`), `filter`; обязательный `limit` (`int32`, по умолчанию 100). В `filter`: `block_status` (`ON_MARKET` — прошёл проверку, `HIDE_SOON` — скоро скроем, `HIDDEN` — скрыт), `marking_filter` (`IS_MARKING` — код маркировки нужен и его нельзя изменить, `IS_MARKING_CAN_EDIT` — нужен и можно изменить, `NOT_MARKING_CAN_EDIT` — не нужен и можно изменить, `NOT_MARKING` — не нужен), `tracking_systems` (`MERCURY` — «Меркурий», `RNPT` — регистрационный номер партии товара). Ответ: `cursor`, `response`. Поля элемента `response` необязательные: `sku` (`int64`), `blocked_status` (`UNSPECIFIED`, `ALL`, `ON_MARKET`, `HIDE_SOON`, `HIDDEN`), `cis_count` (`int32`), `gtins` (`gtin`, `marking_code_type`, `recommendation`: `UNSPECIFIED` / `GTIN_NOT_REGISTERED` / `MULTIPLE_REGISTERED_GTINS`, `validation_status`: `UNSPECIFIED` / `VALID` / `INVALID` / `IN_PROGRESS`), `is_editable`, `is_item_expiring`, `is_marking`, `is_mercury`, `is_rnpt`, `marking_code_type` (`UNSPECIFIED`, `INDIVIDUAL`, `SET`, `COMPLEX`, `GROUP`), `marking_data_type` (`UNSPECIFIED`, `EXEMPLAR`, `OSU_OR_EXEMPLAR`, `NONE_OSU_OR_EXEMPLAR`), `okpd2`, `restriction_date`, `tnved`, `validation_statuses` (`UNSPECIFIED`, `INN_NOT_REGISTERED`, `GTIN_NOT_REGISTERED`, `TNVED_IS_EMPTY`, `MULTIPLE_REGISTERED_GTINS`, `INN_PENDING`, `GTIN_PENDING`).
+  - `POST /v1/product/marking/gtin/add` — добавить GTIN. Запрос: обязательный `sku_gtin_pairs` (`sku` `int64`, `gtin`). К одному SKU можно привязать до пяти GTIN. Ответ: `sku_gtin_pairs`.
+  - `POST /v1/product/marking/gtin/delete` — удалить GTIN. Запрос: обязательный `sku_gtin_pairs` (`sku` `int64`, `gtin`). Ответ: `sku_gtin_pairs`.
+
+### Changed
+
+- `/v2/analytics/stock_on_warehouses` помечен deprecated, отключение 28 декабря 2026 года. Замена — `/v1/analytics/stocks`. Раньше предупреждение говорило «в будущем», без даты. Запрос и ответ не менялись.
+- У `/v2/posting/fbs/package-label` снята пометка deprecated и удалена фраза об отключении 2 ноября 2026 года с переходом на `/v3/posting/fbs/package-label/create` и `/v2/posting/fbs/package-label/get`. Предупреждение про новые этикетки FBS с 5 октября 2026 года и текст про rFBS сохранены. Запрос и ответ не менялись.
+
+### Notes
+
+- Схемы заявки на поставку, грузомест и транспортных грузомест из раздела «Порядок работы с методами → Управляйте заказами FBO, FBS и rFBS → Схема FBO» в снимок спецификации не попали. Пути и схемы поставок не менялись.
+- Пометка deprecated и дата отключения 2 ноября 2026 года сняты только у `/v2/posting/fbs/package-label`. У `/v1/posting/fbs/package-label/create`, `/v2/posting/fbs/package-label/create` и `/v1/posting/fbs/package-label/get` они сохранены.
+
 ## [0.25.1] - 2026-11-26
 
 Синхронизация снимка OpenAPI Seller API с обновлениями Ozon от 25 ноября 2026.
