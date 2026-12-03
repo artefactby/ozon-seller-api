@@ -4873,12 +4873,9 @@ export interface paths {
         put?: never;
         /**
          * Напечатать этикетку
-         * @deprecated
          * @description <aside class="warning">
          *     C 5 октября 2026 года метод возвращает новые этикетки для отправлений FBS.<br>
          *     <a href="https://seller-edu.ozon.ru/libra/fbs/logistics-settings/metody#тестовыи-формат-этикетки">Подробнее о новых этикетках в Базе знаний продавца</a>
-         *
-         *     С 2 ноября 2026 года метод будет отключён. Переключитесь на <a href="#operation/PostingFbsPackageLabelCreate">/v3/posting/fbs/package-label/create</a> и <a href="#operation/PostingFbsPackageLabelGet">/v2/posting/fbs/package-label/get</a>.
          *
          *     Если вы работаете по схеме rFBS или rFBS Express, изучите процесс печати этикетки в <a href="https://seller-edu.ozon.ru/rfbs/scheme-of-work">Базе знаний продавца</a>.
          *     </aside>
@@ -6012,8 +6009,9 @@ export interface paths {
         put?: never;
         /**
          * Отчёт по остаткам и товарам
+         * @deprecated
          * @description <aside class="warning">
-         *     В будущем метод будет отключён. Переключитесь на <a href="#operation/AnalyticsAPI_AnalyticsStocks">/v1/analytics/stocks</a>.
+         *     28 декабря 2026 года отключим метод. Переключитесь на <a href="#operation/AnalyticsAPI_AnalyticsStocks">/v1/analytics/stocks</a>.
          *     </aside>
          *
          *     Метод для получения отчёта по остаткам и товарам в перемещении по складам Ozon.
@@ -7569,6 +7567,75 @@ export interface paths {
          * @description Вы можете оставить обратную связь о работе метода в [комментариях](https://dev.ozon.ru/community/2481-Novye-metody-dlia-polucheniia-otcheta-o-realizatsii-i-pozakaznnogo-otchet-o-realizatsii/) в сообществе разработчиков Ozon for dev.
          */
         post: operations["CreateFinanceRealizationNumberPostingReport"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/product/marking/info/list": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Получить информацию о маркировке товаров
+         * @description Вы можете оставить обратную связь о работе метода в [комментариях](https://dev.ozon.ru/community/2442-Novye-metody-po-rabote-s-GTIN/) в сообществе разработчиков Ozon for dev.
+         */
+        post: operations["ProductMarketingInfoList"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/product/marking/gtin/add": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Добавить GTIN
+         * @description <aside class="warning">
+         *     Только для продавцов из России и СНГ.<br>
+         *     <a href="https://seller-edu.ozon.ru/libra/work-with-goods/trebovaniya-k-kartochkam-tovarov/product-information/obyazatelnaya-markirovka-tovarov#%D0%BA%D0%B0%D0%BA-%D1%83%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D1%8C-gtin-%D0%B2-%D0%BA%D0%B0%D1%80%D1%82%D0%BE%D1%87%D0%BA%D0%B5-%D1%82%D0%BE%D0%B2%D0%B0%D1%80%D0%B0">Подробнее о GTIN в Базе знаний продавца</a>
+         *     </aside>
+         *
+         *     Вы можете оставить обратную связь о работе метода в [комментариях](https://dev.ozon.ru/community/2442-Novye-metody-po-rabote-s-GTIN/) в сообществе разработчиков Ozon for dev.
+         */
+        post: operations["ProductMarketingGtinAdd"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/product/marking/gtin/delete": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Удалить GTIN
+         * @description <aside class="warning">
+         *     Только для продавцов из России и СНГ.
+         *     </aside>
+         *
+         *     Вы можете оставить обратную связь о работе метода в [комментариях](https://dev.ozon.ru/community/2442-Novye-metody-po-rabote-s-GTIN/) в сообществе разработчиков Ozon for dev.
+         */
+        post: operations["ProductMarketingGtinDelete"];
         delete?: never;
         options?: never;
         head?: never;
@@ -36190,6 +36257,217 @@ export interface components {
         "report.v1.CreateFinanceRealizationNumberPostingReportResponse": {
             /** @description Идентификатор отчёта. Получите отчёт методом [/v1/report/info](#operation/ReportAPI_ReportInfo). */
             code?: string;
+        };
+        /** @enum {string} */
+        "product.v1.ProductMarketingInfoListRequest.Filter.BlockStatus.Enum": "ON_MARKET" | "HIDE_SOON" | "HIDDEN";
+        /**
+         * @description Признак, что для товара нужен код маркировки:
+         *     - `IS_MARKING` — нужен, нельзя изменить;
+         *     - `IS_MARKING_CAN_EDIT` — нужен, можно изменить;
+         *     - `NOT_MARKING_CAN_EDIT` — не нужен, можно изменить;
+         *     - `NOT_MARKING` — не нужен.
+         * @enum {string}
+         */
+        "product.v1.ProductMarketingInfoListRequest.Filter.MarketingFilter.Enum": "IS_MARKING" | "IS_MARKING_CAN_EDIT" | "NOT_MARKING_CAN_EDIT" | "NOT_MARKING";
+        /** @enum {string} */
+        "product.v1.ProductMarketingInfoListRequest.Filter.TrackingSystem.Enum": "MERCURY" | "RNPT";
+        /** @description Фильтр. */
+        "product.v1.ProductMarketingInfoListRequest.Filter": {
+            /**
+             * @description Статус товара:
+             *     - `ON_MARKET` — прошёл проверку;
+             *     - `HIDE_SOON` — скоро скроем;
+             *     - `HIDDEN` — скрыт.
+             */
+            block_status?: components["schemas"]["product.v1.ProductMarketingInfoListRequest.Filter.BlockStatus.Enum"][];
+            marking_filter?: components["schemas"]["product.v1.ProductMarketingInfoListRequest.Filter.MarketingFilter.Enum"];
+            /**
+             * @description Система отслеживания:
+             *     - `MERCURY` — «Меркурий»;
+             *     - `RNPT` — регистрационный номер партии товара (РНПТ).
+             */
+            tracking_systems?: components["schemas"]["product.v1.ProductMarketingInfoListRequest.Filter.TrackingSystem.Enum"][];
+        };
+        "product.v1.ProductMarketingInfoListRequest": {
+            /** @description Указатель для выборки следующих данных. */
+            cursor?: string;
+            filter?: components["schemas"]["product.v1.ProductMarketingInfoListRequest.Filter"];
+            /**
+             * Format: int32
+             * @description Максимальное количество элементов в ответе.
+             * @default 100
+             */
+            limit: number;
+            /** @description Список идентификаторов товаров в системе Ozon — SKU. */
+            skus?: string[];
+        };
+        /**
+         * @description Статус товара:
+         *     - `UNSPECIFIED` — не определён;
+         *     - `ALL` — нет статуса;
+         *     - `ON_MARKET` — прошёл проверку;
+         *     - `HIDE_SOON` — скоро скроем;
+         *     - `HIDDEN` — скрыт.
+         * @default UNSPECIFIED
+         * @enum {string}
+         */
+        "product.v1.ProductMarketingInfoListResponse.Response.BlockedStatus.Enum": "UNSPECIFIED" | "ALL" | "ON_MARKET" | "HIDE_SOON" | "HIDDEN";
+        /**
+         * @description Тип кода маркировки в системе «Честный знак»:
+         *     - `UNSPECIFIED` — не определён;
+         *     - `INDIVIDUAL` — индивидуальный код;
+         *     - `SET` — код набора;
+         *     - `COMPLEX` — код комплекта;
+         *     - `GROUP` — групповой код.
+         * @default UNSPECIFIED
+         * @enum {string}
+         */
+        "product.v1.ProductMarketingInfoListResponse.Response.MarketingCodeType.Enum": "UNSPECIFIED" | "INDIVIDUAL" | "SET" | "COMPLEX" | "GROUP";
+        /**
+         * @description Рекомендация по GTIN:
+         *     - `UNSPECIFIED` — не определена;
+         *     - `GTIN_NOT_REGISTERED` — нет зарегистрированного GTIN, добавьте GTIN;
+         *     - `MULTIPLE_REGISTERED_GTINS` — несколько конфликтующих зарегистрированных GTIN, проверьте значение.
+         * @default UNSPECIFIED
+         * @enum {string}
+         */
+        "product.v1.ProductMarketingInfoListResponse.Response.Gtin.Recommendation.Enum": "UNSPECIFIED" | "GTIN_NOT_REGISTERED" | "MULTIPLE_REGISTERED_GTINS";
+        /**
+         * @description Статус валидации GTIN:
+         *     - `UNSPECIFIED` — не определён;
+         *     - `VALID` — валидация пройдена;
+         *     - `INVALID` — валидация не пройдена;
+         *     - `IN_PROGRESS` — валидация в процессе.
+         * @default UNSPECIFIED
+         * @enum {string}
+         */
+        "product.v1.ProductMarketingInfoListResponse.Response.Gtin.ValidationStatus.Enum": "UNSPECIFIED" | "VALID" | "INVALID" | "IN_PROGRESS";
+        "product.v1.ProductMarketingInfoListResponse.Response.Gtin": {
+            /** @description Штрихкод GTIN товара. */
+            gtin?: string;
+            marking_code_type?: components["schemas"]["product.v1.ProductMarketingInfoListResponse.Response.MarketingCodeType.Enum"];
+            recommendation?: components["schemas"]["product.v1.ProductMarketingInfoListResponse.Response.Gtin.Recommendation.Enum"];
+            validation_status?: components["schemas"]["product.v1.ProductMarketingInfoListResponse.Response.Gtin.ValidationStatus.Enum"];
+        };
+        /**
+         * @description Тип передачи данных в системе «Честный знак»:
+         *     - `UNSPECIFIED` — не определён;
+         *     - `EXEMPLAR` — экземплярный;
+         *     - `OSU_OR_EXEMPLAR` — объёмно-сортовой или экземплярный;
+         *     - `NONE_OSU_OR_EXEMPLAR` — объёмно-сортовой или экземплярный отсутствует.
+         * @default UNSPECIFIED
+         * @enum {string}
+         */
+        "product.v1.ProductMarketingInfoListResponse.Response.MarketingDataType.Enum": "UNSPECIFIED" | "EXEMPLAR" | "OSU_OR_EXEMPLAR" | "NONE_OSU_OR_EXEMPLAR";
+        /**
+         * @default UNSPECIFIED
+         * @enum {string}
+         */
+        "product.v1.ProductMarketingInfoListResponse.Response.ValidationStatus.Enum": "UNSPECIFIED" | "INN_NOT_REGISTERED" | "GTIN_NOT_REGISTERED" | "TNVED_IS_EMPTY" | "MULTIPLE_REGISTERED_GTINS" | "INN_PENDING" | "GTIN_PENDING";
+        "product.v1.ProductMarketingInfoListResponse.Response": {
+            blocked_status?: components["schemas"]["product.v1.ProductMarketingInfoListResponse.Response.BlockedStatus.Enum"];
+            /**
+             * Format: int32
+             * @description Количество контрольных идентификационных знаков (КИЗ).
+             */
+            cis_count?: number;
+            /** @description Информация о GTIN. */
+            gtins?: components["schemas"]["product.v1.ProductMarketingInfoListResponse.Response.Gtin"][];
+            /** @description `true`, если маркировку можно редактировать. */
+            is_editable?: boolean;
+            /** @description `true`, если у товара есть срок годности. */
+            is_item_expiring?: boolean;
+            /** @description `true`, если для товара нужен код маркировки. */
+            is_marking?: boolean;
+            /** @description `true`, если товар с сертификацией в системе «Меркурий». */
+            is_mercury?: boolean;
+            /** @description `true`, если товар прослеживается по регистрационному номеру партии товара (РНПТ). */
+            is_rnpt?: boolean;
+            marking_code_type?: components["schemas"]["product.v1.ProductMarketingInfoListResponse.Response.MarketingCodeType.Enum"];
+            marking_data_type?: components["schemas"]["product.v1.ProductMarketingInfoListResponse.Response.MarketingDataType.Enum"];
+            /** @description Код ОКПД 2. */
+            okpd2?: string;
+            /**
+             * Format: date-time
+             * @description Дата и время ограничительных мер. После этой даты продажа без маркировки запрещена.
+             */
+            restriction_date?: string;
+            /**
+             * Format: int64
+             * @description Идентификатор товара в системе Ozon — SKU.
+             */
+            sku?: number;
+            /** @description Код ТН ВЭД. */
+            tnved?: string;
+            /**
+             * @description Статус проверки в системе маркировки:
+             *     - `UNSPECIFIED` — не определён;
+             *     - `INN_NOT_REGISTERED` — ИНН не зарегистрирован;
+             *     - `GTIN_NOT_REGISTERED` — нет зарегистрированного GTIN;
+             *     - `TNVED_IS_EMPTY` — отсутствует ТН ВЭД;
+             *     - `MULTIPLE_REGISTERED_GTINS` — несколько конфликтующих зарегистрированных GTIN;
+             *     - `INN_PENDING` — ожидаем завершения проверки регистрации ИНН;
+             *     - `GTIN_PENDING` — ожидаем завершения проверки регистрации GTIN.
+             */
+            validation_statuses?: components["schemas"]["product.v1.ProductMarketingInfoListResponse.Response.ValidationStatus.Enum"][];
+        };
+        "product.v1.ProductMarketingInfoListResponse": {
+            /** @description Указатель для выборки следующих данных. */
+            cursor?: string;
+            /** @description Информация о маркировке товаров. */
+            response?: components["schemas"]["product.v1.ProductMarketingInfoListResponse.Response"][];
+        };
+        "product.v1.ProductMarketingGtinAddRequest.SkuGtinPair": {
+            /** @description Штрихкод GTIN товара. */
+            gtin: string;
+            /**
+             * Format: int64
+             * @description Идентификатор товара в системе Ozon — SKU.
+             */
+            sku: number;
+        };
+        "product.v1.ProductMarketingGtinAddRequest": {
+            /** @description Пары SKU-GTIN. К одному SKU можно привязать до пяти GTIN. */
+            sku_gtin_pairs: components["schemas"]["product.v1.ProductMarketingGtinAddRequest.SkuGtinPair"][];
+        };
+        "product.v1.ProductMarketingGtinAddResponse.SkuGtinPair": {
+            /** @description Штрихкод GTIN товара. */
+            gtin?: string;
+            /**
+             * Format: int64
+             * @description Идентификатор товара в системе Ozon — SKU.
+             */
+            sku?: number;
+        };
+        "product.v1.ProductMarketingGtinAddResponse": {
+            /** @description Добавленные пары SKU-GTIN. */
+            sku_gtin_pairs?: components["schemas"]["product.v1.ProductMarketingGtinAddResponse.SkuGtinPair"][];
+        };
+        "product.v1.ProductMarketingGtinDeleteRequest.SkuGtinPair": {
+            /** @description Штрихкод GTIN товара. */
+            gtin: string;
+            /**
+             * Format: int64
+             * @description Идентификатор товара в системе Ozon — SKU.
+             */
+            sku: number;
+        };
+        "product.v1.ProductMarketingGtinDeleteRequest": {
+            /** @description Пары SKU-GTIN. */
+            sku_gtin_pairs: components["schemas"]["product.v1.ProductMarketingGtinDeleteRequest.SkuGtinPair"][];
+        };
+        "product.v1.ProductMarketingGtinDeleteResponse.SkuGtinPair": {
+            /** @description Штрихкод GTIN товара. */
+            gtin?: string;
+            /**
+             * Format: int64
+             * @description Идентификатор товара в системе Ozon — SKU.
+             */
+            sku?: number;
+        };
+        "product.v1.ProductMarketingGtinDeleteResponse": {
+            /** @description Удалённые пары SKU-GTIN. */
+            sku_gtin_pairs?: components["schemas"]["product.v1.ProductMarketingGtinDeleteResponse.SkuGtinPair"][];
         };
         "supply_order.v1.SupplyOrderActSummaryGetRequest": {
             /**
@@ -70574,6 +70852,311 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["report.v1.CreateFinanceRealizationNumberPostingReportResponse"];
+                };
+            };
+            /** @description Неверный параметр */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["rpcStatus"];
+                };
+            };
+            /** @description Доступ запрещён */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["rpcStatus"];
+                };
+            };
+            /** @description Ответ не найден */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["rpcStatus"];
+                };
+            };
+            /** @description Конфликт запроса */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["rpcStatus"];
+                };
+            };
+            /** @description Внутренняя ошибка сервера */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["rpcStatus"];
+                };
+            };
+        };
+    };
+    ProductMarketingInfoList: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Идентификатор клиента. */
+                "Client-Id": components["parameters"]["Client-Id"];
+                /** @description API-ключ. */
+                "Api-Key": components["parameters"]["Api-Key"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                /**
+                 * @example {
+                 *       "cursor": "",
+                 *       "filter": {
+                 *         "block_status": [
+                 *           "ON_MARKET"
+                 *         ],
+                 *         "marking_filter": "IS_MARKING",
+                 *         "tracking_systems": [
+                 *           "RNPT"
+                 *         ]
+                 *       },
+                 *       "limit": 100,
+                 *       "skus": [
+                 *         "226132199"
+                 *       ]
+                 *     }
+                 */
+                "application/json": components["schemas"]["product.v1.ProductMarketingInfoListRequest"];
+            };
+        };
+        responses: {
+            /** @description Информация о маркировке товаров */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "cursor": "",
+                     *       "response": [
+                     *         {
+                     *           "blocked_status": "ON_MARKET",
+                     *           "cis_count": 1,
+                     *           "gtins": [],
+                     *           "is_editable": false,
+                     *           "is_item_expiring": false,
+                     *           "is_marking": true,
+                     *           "is_mercury": false,
+                     *           "is_rnpt": false,
+                     *           "marking_code_type": "INDIVIDUAL",
+                     *           "marking_data_type": "EXEMPLAR",
+                     *           "restriction_date": "2021-06-01T00:00:00Z",
+                     *           "sku": 226132199,
+                     *           "tnved": "6402993100",
+                     *           "validation_statuses": [
+                     *             "GTIN_NOT_REGISTERED"
+                     *           ]
+                     *         }
+                     *       ]
+                     *     }
+                     */
+                    "application/json": components["schemas"]["product.v1.ProductMarketingInfoListResponse"];
+                };
+            };
+            /** @description Неверный параметр */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["rpcStatus"];
+                };
+            };
+            /** @description Доступ запрещён */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["rpcStatus"];
+                };
+            };
+            /** @description Ответ не найден */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["rpcStatus"];
+                };
+            };
+            /** @description Конфликт запроса */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["rpcStatus"];
+                };
+            };
+            /** @description Внутренняя ошибка сервера */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["rpcStatus"];
+                };
+            };
+        };
+    };
+    ProductMarketingGtinAdd: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Идентификатор клиента. */
+                "Client-Id": components["parameters"]["Client-Id"];
+                /** @description API-ключ. */
+                "Api-Key": components["parameters"]["Api-Key"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                /**
+                 * @example {
+                 *       "sku_gtin_pairs": [
+                 *         {
+                 *           "sku": 147020940,
+                 *           "gtin": "04680075793654"
+                 *         }
+                 *       ]
+                 *     }
+                 */
+                "application/json": components["schemas"]["product.v1.ProductMarketingGtinAddRequest"];
+            };
+        };
+        responses: {
+            /** @description GTIN добавлен */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "sku_gtin_pairs": [
+                     *         {
+                     *           "sku": 147020940,
+                     *           "gtin": "04680075793654"
+                     *         }
+                     *       ]
+                     *     }
+                     */
+                    "application/json": components["schemas"]["product.v1.ProductMarketingGtinAddResponse"];
+                };
+            };
+            /** @description Неверный параметр */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["rpcStatus"];
+                };
+            };
+            /** @description Доступ запрещён */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["rpcStatus"];
+                };
+            };
+            /** @description Ответ не найден */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["rpcStatus"];
+                };
+            };
+            /** @description Конфликт запроса */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["rpcStatus"];
+                };
+            };
+            /** @description Внутренняя ошибка сервера */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["rpcStatus"];
+                };
+            };
+        };
+    };
+    ProductMarketingGtinDelete: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Идентификатор клиента. */
+                "Client-Id": components["parameters"]["Client-Id"];
+                /** @description API-ключ. */
+                "Api-Key": components["parameters"]["Api-Key"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                /**
+                 * @example {
+                 *       "sku_gtin_pairs": [
+                 *         {
+                 *           "sku": 147020940,
+                 *           "gtin": "04680075793654"
+                 *         }
+                 *       ]
+                 *     }
+                 */
+                "application/json": components["schemas"]["product.v1.ProductMarketingGtinDeleteRequest"];
+            };
+        };
+        responses: {
+            /** @description GTIN удалён */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "sku_gtin_pairs": [
+                     *         {
+                     *           "sku": 147020940,
+                     *           "gtin": "04680075793654"
+                     *         }
+                     *       ]
+                     *     }
+                     */
+                    "application/json": components["schemas"]["product.v1.ProductMarketingGtinDeleteResponse"];
                 };
             };
             /** @description Неверный параметр */
