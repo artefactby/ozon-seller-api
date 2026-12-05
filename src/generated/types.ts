@@ -5836,6 +5836,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/finance/balance": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Получить отчёт о балансе
+         * @description Соответствует разделу **Финансы → Баланс** в личном кабинете.
+         */
+        post: operations["GetFinanceBalanceV1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/finance/cash-flow-statement/list": {
         parameters: {
             query?: never;
@@ -5847,7 +5867,12 @@ export interface paths {
         put?: never;
         /**
          * Финансовый отчёт
-         * @description Метод для получения финансового отчёта за периоды с 01 по 15 и с 16 по 31.
+         * @deprecated
+         * @description <aside class="warning">
+         *     3 февраля 2027 года метод будет отключён. Переключитесь на <a href="#operation/GetFinanceBalanceV1">/v1/finance/balance</a>.
+         *     </aside>
+         *
+         *     Метод для получения финансового отчёта за периоды с 01 по 15 и с 16 по 31.
          *     Запросить отчёт за отдельные дни не получится.
          *     Соответствует разделу **Финансы → Баланс → Доходы и расходы** в личном кабинете.
          */
@@ -7109,28 +7134,6 @@ export interface paths {
          *     Вы можете оставить обратную связь о работе метода в [комментариях](https://dev.ozon.ru/community/1719-Novye-metody-dlia-raboty-so-skidkoi-ot-kolichestva/) в сообществе разработчиков Ozon for dev.
          */
         post: operations["ProductAPI_GetProductStairwayDiscountByQuantity"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/v1/finance/balance": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /**
-         * Получить отчёт о балансе
-         * @description Соответствует разделу **Финансы → Баланс** в личном кабинете.
-         *
-         *     Вы можете оставить обратную связь по этому методу в комментариях к [обсуждению](https://dev.ozon.ru/community/1732-Novyi-metod-polucheniia-dannykh-po-balansu/) в сообществе разработчиков Ozon for dev.
-         */
-        post: operations["GetFinanceBalanceV1"];
         delete?: never;
         options?: never;
         head?: never;
@@ -29644,6 +29647,169 @@ export interface components {
             language?: components["schemas"]["reportLanguage"];
             with?: components["schemas"]["CreateCompanyPostingsReportRequestWith"];
         };
+        v1GetFinanceBalanceV1Request: {
+            /**
+             * Format: date-time
+             * @description Дата начала отчётного периода в формате `YYYY-MM-DD`.
+             */
+            date_from: string;
+            /**
+             * Format: date-time
+             * @description Дата окончания отчётного периода в формате `YYYY-MM-DD`. Максимальный период между `date_from` и `date_to` — 30 дней.
+             */
+            date_to: string;
+        };
+        /** @description Сумма возвратов. */
+        v1GetFinanceBalanceV1ResponseReturnsMoney: {
+            /** @description Валюта. */
+            currency_code?: string;
+            /**
+             * Format: double
+             * @description Сумма.
+             */
+            value?: number;
+        };
+        /** @description Выплаты по механикам лояльности партнёров. */
+        v1GetFinanceBalanceV1ResponsePartnerMoney: {
+            /** @description Валюта. */
+            currency_code?: string;
+            /**
+             * Format: double
+             * @description Сумма.
+             */
+            value?: number;
+        };
+        /** @description Сумма, которую оплатили покупатели. */
+        v1GetFinanceBalanceV1ResponseRevenueMoney: {
+            /** @description Валюта. */
+            currency_code?: string;
+            /**
+             * Format: double
+             * @description Сумма.
+             */
+            value?: number;
+        };
+        /** @description Детализация суммы возвратов. */
+        GetFinanceBalanceV1ResponseReturnsDetails: {
+            partner_programs?: components["schemas"]["v1GetFinanceBalanceV1ResponsePartnerMoney"];
+            /** @description Баллы за скидки. */
+            points_for_discounts?: string;
+            revenue?: components["schemas"]["v1GetFinanceBalanceV1ResponseRevenueMoney"];
+        };
+        /** @description Сумма вознаграждения Ozon. */
+        v1GetFinanceBalanceV1ResponseFeeMoney: {
+            /** @description Валюта. */
+            currency_code?: string;
+            /**
+             * Format: double
+             * @description Сумма.
+             */
+            value?: number;
+        };
+        /** @description Начисления за возвраты. */
+        GetFinanceBalanceV1ResponseReturns: {
+            amount?: components["schemas"]["v1GetFinanceBalanceV1ResponseReturnsMoney"];
+            amount_details?: components["schemas"]["GetFinanceBalanceV1ResponseReturnsDetails"];
+            fee?: components["schemas"]["v1GetFinanceBalanceV1ResponseFeeMoney"];
+        };
+        /** @description Сумма продаж. */
+        v1GetFinanceBalanceV1ResponseSalesMoney: {
+            /** @description Валюта. */
+            currency_code?: string;
+            /**
+             * Format: double
+             * @description Сумма.
+             */
+            value?: number;
+        };
+        /** @description Детализация суммы продаж. */
+        GetFinanceBalanceV1ResponseSalesDetails: {
+            partner_programs?: components["schemas"]["v1GetFinanceBalanceV1ResponsePartnerMoney"];
+            /** @description Баллы за скидки. */
+            points_for_discounts?: string;
+            revenue?: components["schemas"]["v1GetFinanceBalanceV1ResponseRevenueMoney"];
+        };
+        /** @description Начисления за продажи. */
+        GetFinanceBalanceV1ResponseSales: {
+            amount?: components["schemas"]["v1GetFinanceBalanceV1ResponseSalesMoney"];
+            amount_details?: components["schemas"]["GetFinanceBalanceV1ResponseSalesDetails"];
+            fee?: components["schemas"]["v1GetFinanceBalanceV1ResponseFeeMoney"];
+        };
+        /** @description Сумма начислений за другие услуги. */
+        v1GetFinanceBalanceV1ResponseServicesMoney: {
+            /** @description Валюта. */
+            currency_code?: string;
+            /**
+             * Format: double
+             * @description Сумма.
+             */
+            value?: number;
+        };
+        GetFinanceBalanceV1ResponseService: {
+            amount?: components["schemas"]["v1GetFinanceBalanceV1ResponseServicesMoney"];
+            /** @description Cистемное название услуги. */
+            name?: string;
+        };
+        /** @description Информация о доходах и расходах. */
+        GetFinanceBalanceV1ResponseCashflows: {
+            returns?: components["schemas"]["GetFinanceBalanceV1ResponseReturns"];
+            sales?: components["schemas"]["GetFinanceBalanceV1ResponseSales"];
+            /** @description Начисления за другие услуги. */
+            services?: components["schemas"]["GetFinanceBalanceV1ResponseService"][];
+        };
+        /** @description Начислено за период. */
+        v1GetFinanceBalanceV1ResponseAccruedMoney: {
+            /** @description Валюта. */
+            currency_code?: string;
+            /**
+             * Format: double
+             * @description Сумма.
+             */
+            value?: number;
+        };
+        /** @description Баланс на конец периода. */
+        v1GetFinanceBalanceV1ResponseClosingBalanceMoney: {
+            /** @description Валюта. */
+            currency_code?: string;
+            /**
+             * Format: double
+             * @description Сумма.
+             */
+            value?: number;
+        };
+        /** @description Баланс на начало периода. */
+        v1GetFinanceBalanceV1ResponseOpeningBalanceMoney: {
+            /** @description Валюта. */
+            currency_code?: string;
+            /**
+             * Format: double
+             * @description Сумма.
+             */
+            value?: number;
+        };
+        /** @description Выплачено за период. */
+        v1GetFinanceBalanceV1ResponsePaymentsMoney: {
+            /** @description Валюта. */
+            currency_code?: string;
+            /**
+             * Format: double
+             * @description Сумма.
+             */
+            value?: number;
+        };
+        /** @description Общие данные по балансу за период. */
+        GetFinanceBalanceV1ResponseTotal: {
+            accrued?: components["schemas"]["v1GetFinanceBalanceV1ResponseAccruedMoney"];
+            closing_balance?: components["schemas"]["v1GetFinanceBalanceV1ResponseClosingBalanceMoney"];
+            opening_balance?: components["schemas"]["v1GetFinanceBalanceV1ResponseOpeningBalanceMoney"];
+            /** @description Выплаты за период. */
+            payments?: components["schemas"]["v1GetFinanceBalanceV1ResponsePaymentsMoney"][];
+        };
+        /** @description Отчёт о балансе. */
+        v1GetFinanceBalanceV1Response: {
+            cashflows?: components["schemas"]["GetFinanceBalanceV1ResponseCashflows"];
+            total?: components["schemas"]["GetFinanceBalanceV1ResponseTotal"];
+        };
         /**
          * object
          * @description Период формирования отчёта.
@@ -33949,169 +34115,6 @@ export interface components {
             /** @description Информация о скидке от количества по конкретному товару. */
             stairways?: components["schemas"]["v1GetProductStairwayDiscountByQuantityResponseStairways"][];
         };
-        v1GetFinanceBalanceV1Request: {
-            /**
-             * Format: date-time
-             * @description Дата начала отчётного периода в формате `YYYY-MM-DD`.
-             */
-            date_from: string;
-            /**
-             * Format: date-time
-             * @description Дата окончания отчётного периода в формате `YYYY-MM-DD`. Максимальный период между `date_from` и `date_to` — 30 дней.
-             */
-            date_to: string;
-        };
-        /** @description Сумма возвратов. */
-        v1GetFinanceBalanceV1ResponseReturnsMoney: {
-            /** @description Валюта. */
-            currency_code?: string;
-            /**
-             * Format: double
-             * @description Сумма.
-             */
-            value?: number;
-        };
-        /** @description Выплаты по механикам лояльности партнёров. */
-        v1GetFinanceBalanceV1ResponsePartnerMoney: {
-            /** @description Валюта. */
-            currency_code?: string;
-            /**
-             * Format: double
-             * @description Сумма.
-             */
-            value?: number;
-        };
-        /** @description Сумма, которую оплатили покупатели. */
-        v1GetFinanceBalanceV1ResponseRevenueMoney: {
-            /** @description Валюта. */
-            currency_code?: string;
-            /**
-             * Format: double
-             * @description Сумма.
-             */
-            value?: number;
-        };
-        /** @description Детализация суммы возвратов. */
-        GetFinanceBalanceV1ResponseReturnsDetails: {
-            partner_programs?: components["schemas"]["v1GetFinanceBalanceV1ResponsePartnerMoney"];
-            /** @description Баллы за скидки. */
-            points_for_discounts?: string;
-            revenue?: components["schemas"]["v1GetFinanceBalanceV1ResponseRevenueMoney"];
-        };
-        /** @description Сумма вознаграждения Ozon. */
-        v1GetFinanceBalanceV1ResponseFeeMoney: {
-            /** @description Валюта. */
-            currency_code?: string;
-            /**
-             * Format: double
-             * @description Сумма.
-             */
-            value?: number;
-        };
-        /** @description Начисления за возвраты. */
-        GetFinanceBalanceV1ResponseReturns: {
-            amount?: components["schemas"]["v1GetFinanceBalanceV1ResponseReturnsMoney"];
-            amount_details?: components["schemas"]["GetFinanceBalanceV1ResponseReturnsDetails"];
-            fee?: components["schemas"]["v1GetFinanceBalanceV1ResponseFeeMoney"];
-        };
-        /** @description Сумма продаж. */
-        v1GetFinanceBalanceV1ResponseSalesMoney: {
-            /** @description Валюта. */
-            currency_code?: string;
-            /**
-             * Format: double
-             * @description Сумма.
-             */
-            value?: number;
-        };
-        /** @description Детализация суммы продаж. */
-        GetFinanceBalanceV1ResponseSalesDetails: {
-            partner_programs?: components["schemas"]["v1GetFinanceBalanceV1ResponsePartnerMoney"];
-            /** @description Баллы за скидки. */
-            points_for_discounts?: string;
-            revenue?: components["schemas"]["v1GetFinanceBalanceV1ResponseRevenueMoney"];
-        };
-        /** @description Начисления за продажи. */
-        GetFinanceBalanceV1ResponseSales: {
-            amount?: components["schemas"]["v1GetFinanceBalanceV1ResponseSalesMoney"];
-            amount_details?: components["schemas"]["GetFinanceBalanceV1ResponseSalesDetails"];
-            fee?: components["schemas"]["v1GetFinanceBalanceV1ResponseFeeMoney"];
-        };
-        /** @description Сумма начислений за другие услуги. */
-        v1GetFinanceBalanceV1ResponseServicesMoney: {
-            /** @description Валюта. */
-            currency_code?: string;
-            /**
-             * Format: double
-             * @description Сумма.
-             */
-            value?: number;
-        };
-        GetFinanceBalanceV1ResponseService: {
-            amount?: components["schemas"]["v1GetFinanceBalanceV1ResponseServicesMoney"];
-            /** @description Cистемное название услуги. */
-            name?: string;
-        };
-        /** @description Информация о доходах и расходах. */
-        GetFinanceBalanceV1ResponseCashflows: {
-            returns?: components["schemas"]["GetFinanceBalanceV1ResponseReturns"];
-            sales?: components["schemas"]["GetFinanceBalanceV1ResponseSales"];
-            /** @description Начисления за другие услуги. */
-            services?: components["schemas"]["GetFinanceBalanceV1ResponseService"][];
-        };
-        /** @description Начислено за период. */
-        v1GetFinanceBalanceV1ResponseAccruedMoney: {
-            /** @description Валюта. */
-            currency_code?: string;
-            /**
-             * Format: double
-             * @description Сумма.
-             */
-            value?: number;
-        };
-        /** @description Баланс на конец периода. */
-        v1GetFinanceBalanceV1ResponseClosingBalanceMoney: {
-            /** @description Валюта. */
-            currency_code?: string;
-            /**
-             * Format: double
-             * @description Сумма.
-             */
-            value?: number;
-        };
-        /** @description Баланс на начало периода. */
-        v1GetFinanceBalanceV1ResponseOpeningBalanceMoney: {
-            /** @description Валюта. */
-            currency_code?: string;
-            /**
-             * Format: double
-             * @description Сумма.
-             */
-            value?: number;
-        };
-        /** @description Выплачено за период. */
-        v1GetFinanceBalanceV1ResponsePaymentsMoney: {
-            /** @description Валюта. */
-            currency_code?: string;
-            /**
-             * Format: double
-             * @description Сумма.
-             */
-            value?: number;
-        };
-        /** @description Общие данные по балансу за период. */
-        GetFinanceBalanceV1ResponseTotal: {
-            accrued?: components["schemas"]["v1GetFinanceBalanceV1ResponseAccruedMoney"];
-            closing_balance?: components["schemas"]["v1GetFinanceBalanceV1ResponseClosingBalanceMoney"];
-            opening_balance?: components["schemas"]["v1GetFinanceBalanceV1ResponseOpeningBalanceMoney"];
-            /** @description Выплаты за период. */
-            payments?: components["schemas"]["v1GetFinanceBalanceV1ResponsePaymentsMoney"][];
-        };
-        /** @description Отчёт о балансе. */
-        v1GetFinanceBalanceV1Response: {
-            cashflows?: components["schemas"]["GetFinanceBalanceV1ResponseCashflows"];
-            total?: components["schemas"]["GetFinanceBalanceV1ResponseTotal"];
-        };
         /**
          * @description Статус заявки на скидку:
          *       - `ALL` — все статусы,
@@ -35169,11 +35172,50 @@ export interface components {
             /** @description Список товаров в отправлении. */
             products?: components["schemas"]["posting.v1.GetFbpPostingResponse.Posting.Products"][];
             /**
-             * Format: int64
-             * @description Статус отправления.
+             * @description Статус отправления:
+             *     - `acceptance_in_progress` — идёт приёмка;
+             *     - `arbitration` — арбитраж;
+             *     - `awaiting_approve` — ожидает подтверждения;
+             *     - `awaiting_deliver` — ожидает отгрузки;
+             *     - `awaiting_packaging` — ожидает упаковки;
+             *     - `awaiting_registration` — ожидает регистрации;
+             *     - `cancelled` — отменено;
+             *     - `client_arbitration` — клиентский арбитраж доставки;
+             *     - `delivered` — доставлено;
+             *     - `delivering` — доставляется;
+             *     - `driver_pickup` — у водителя;
+             *     - `not_accepted` — не принято на сортировочном центре.
              */
-            status?: number;
-            /** @description Подстатус отправления. */
+            status?: string;
+            /**
+             * @description Подстатус отправления:
+             *     - `posting_acceptance_in_progress` — идёт приёмка;
+             *     - `posting_in_arbitration` — арбитраж;
+             *     - `posting_created` — создано;
+             *     - `posting_in_carriage` — в перевозке;
+             *     - `posting_not_in_carriage` — не добавлено в перевозку;
+             *     - `posting_registered` — зарегистрировано;
+             *     - `posting_transferring_to_delivery`, если `status = awaiting_deliver` —  передаётся в доставку;
+             *     - `posting_transferring_to_delivery`, если `status = awaiting_registration` — передаётся курьеру;
+             *     - `posting_awaiting_passport_data` — ожидает паспортных данных;
+             *     - `posting_awaiting_registration` — ожидает регистрации;
+             *     - `posting_registration_error` — ошибка регистрации;
+             *     - `posting_split_pending` — создано;
+             *     - `posting_canceled` — отменено;
+             *     - `posting_in_client_arbitration` — клиентский арбитраж доставки;
+             *     - `posting_delivered` — доставлено;
+             *     - `posting_received` — получено;
+             *     - `posting_conditionally_delivered` — условно доставлено;
+             *     - `posting_in_courier_service` — курьер в пути;
+             *     - `posting_in_pickup_point` — в пункте выдачи;
+             *     - `posting_on_way_to_city` — на пути в город доставки;
+             *     - `posting_on_way_to_pickup_point` — в пути в пункт выдачи;
+             *     - `posting_returned_to_warehouse` — возвращено на склад;
+             *     - `posting_transferred_to_courier_service` — передаётся в службу доставки;
+             *     - `posting_driver_pick_up` — у водителя;
+             *     - `posting_not_in_sort_center` — не принято на сортировочном центре;
+             *     - `ship_failed` — сборка не удалась.
+             */
             substatus?: string;
             /**
              * Format: int64
@@ -42016,7 +42058,21 @@ export interface components {
              * @description Идентификатор службы доставки.
              */
             provider_id?: number;
-            /** @description Статус отправления. */
+            /**
+             * @description Статус отправления:
+             *     - `acceptance_in_progress` — идёт приёмка;
+             *     - `arbitration` — арбитраж;
+             *     - `awaiting_approve` — ожидает подтверждения;
+             *     - `awaiting_deliver` — ожидает отгрузки;
+             *     - `awaiting_packaging` — ожидает упаковки;
+             *     - `awaiting_registration` — ожидает регистрации;
+             *     - `cancelled` — отменено;
+             *     - `client_arbitration` — клиентский арбитраж доставки;
+             *     - `delivered` — доставлено;
+             *     - `delivering` — доставляется;
+             *     - `driver_pickup` — у водителя;
+             *     - `not_accepted` — не принято на сортировочном центре.
+             */
             status?: string;
         };
         "posting.v1.PostingFbpListResponse": {
@@ -43354,18 +43410,18 @@ export interface components {
         DeliveryTypeCourierCoordinates: {
             /**
              * Format: double
-             * @description Широта.
+             * @description Широта. Не может быть равна нулю.
              */
-            latitude?: number;
+            latitude: number;
             /**
              * Format: double
-             * @description Долгота.
+             * @description Долгота. Не может быть равна нулю.
              */
-            longitude?: number;
+            longitude: number;
         };
         /** @description Доставка курьером. */
         DeliveryTypeCourier: {
-            coordinates?: components["schemas"]["DeliveryTypeCourierCoordinates"];
+            coordinates: components["schemas"]["DeliveryTypeCourierCoordinates"];
         };
         /** @description Самовывоз. */
         DeliveryTypePickUp: {
@@ -43387,20 +43443,20 @@ export interface components {
              * Format: int64
              * @description Количество товара.
              */
-            quantity?: number;
+            quantity: number;
             /**
              * Format: int64
              * @description Идентификатор товара в системе Ozon — SKU.
              */
             sku?: number;
-        };
+        } & (unknown | unknown);
         v1DeliveryCheckoutRequest: {
             /** @description Номер телефона покупателя. */
             buyer_phone?: string;
             delivery_schema?: components["schemas"]["v2DeliveryCheckoutRequestV2DeliverySchemaEnum"];
             delivery_type?: components["schemas"]["v1DeliveryCheckoutRequestDeliveryType"];
             /** @description Информация о товарах. */
-            items?: components["schemas"]["v1DeliveryCheckoutRequestItem"][];
+            items: components["schemas"]["v1DeliveryCheckoutRequestItem"][];
         };
         /** object */
         protobufAny_v2DeliveryCheckout: {
@@ -65932,6 +65988,45 @@ export interface operations {
             };
         };
     };
+    GetFinanceBalanceV1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                /**
+                 * @example {
+                 *       "date_from": "2019-08-24",
+                 *       "date_to": "2019-09-24"
+                 *     }
+                 */
+                "application/json": components["schemas"]["v1GetFinanceBalanceV1Request"];
+            };
+        };
+        responses: {
+            /** @description Отчёт о балансе */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["v1GetFinanceBalanceV1Response"];
+                };
+            };
+            /** @description Ошибка */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["rpcStatus"];
+                };
+            };
+        };
+    };
     FinanceAPI_FinanceCashFlowStatementList: {
         parameters: {
             query?: never;
@@ -69447,45 +69542,6 @@ export interface operations {
             };
             /** @description Внутренняя ошибка сервера */
             500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["rpcStatus"];
-                };
-            };
-        };
-    };
-    GetFinanceBalanceV1: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                /**
-                 * @example {
-                 *       "date_from": "2019-08-24",
-                 *       "date_to": "2019-09-24"
-                 *     }
-                 */
-                "application/json": components["schemas"]["v1GetFinanceBalanceV1Request"];
-            };
-        };
-        responses: {
-            /** @description Отчёт о балансе */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["v1GetFinanceBalanceV1Response"];
-                };
-            };
-            /** @description Ошибка */
-            default: {
                 headers: {
                     [name: string]: unknown;
                 };
