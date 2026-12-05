@@ -5,6 +5,30 @@
 Формат основан на [Keep a Changelog](https://keepachangelog.com/ru/1.1.0/),
 версии следуют [Semantic Versioning](https://semver.org/lang/ru/).
 
+## [0.27.0] - 2026-12-05
+
+Синхронизация снимка OpenAPI Seller API с обновлениями Ozon от 3 и 4 декабря 2026.
+
+Пути: 500 → 500 (+0 / −0). Схемы: 2395 → 2395 (+0 / −0).
+Рантайм клиента не менялся (`http-methods` без изменений).
+
+### Changed
+
+- `/v1/finance/cash-flow-statement/list` помечен deprecated. Замена — `/v1/finance/balance`. Запрос и ответ не менялись. Текст про периоды с 01 по 15 и с 16 по 31 и раздел «Финансы → Баланс → Доходы и расходы» сохранены.
+- `/v1/finance/balance` перенесён из бета-раздела в основной. Из описания убрана ссылка на обсуждение метода. Запрос и ответ не менялись.
+- В описании `postings.status` ответа `/v1/posting/fbp/list` перечислены значения. Тип поля остаётся `string`: `acceptance_in_progress`, `arbitration`, `awaiting_approve`, `awaiting_deliver`, `awaiting_packaging`, `awaiting_registration`, `cancelled`, `client_arbitration`, `delivered`, `delivering`, `driver_pickup`, `not_accepted`.
+- В описании `posting.substatus` ответа `/v1/posting/fbp/get` перечислены значения. Тип поля остаётся `string`.
+
+### Breaking
+
+- В запросе `/v2/delivery/checkout` обязателен `items`. В элементе `items` обязателен `quantity`. `offer_id` и `sku` в сгенерированном типе остаются необязательными. Если передан `delivery_type.courier`, обязательны `coordinates`, `coordinates.latitude` и `coordinates.longitude`. `delivery_type`, `courier` и `pick_up` остаются необязательными.
+- `posting.status` ответа `/v1/posting/fbp/get` сменил тип с `integer` (`int64`) на `string`. Поле остаётся необязательным. В описании те же значения, что у `postings.status` ответа `/v1/posting/fbp/list`.
+
+### Notes
+
+- Документация на сайте и Swagger расходятся. Для `/v2/delivery/checkout` сайт требует и `items.offer_id`, и `items.sku`; в Swagger это `oneOf` — один из двух, плюс обязательный `quantity`. Для `/v1/posting/fbp/get` сайт описывает только тексты `status` и `substatus`; в Swagger `status` ещё и сменил тип.
+- Типы оставлены как сгенерированы из Swagger, без ручных правок. Формулировки изменений взяты из описаний в Telegram. Пункты от 3 декабря про `/v2/analytics/stock_on_warehouses` и `/v2/posting/fbs/package-label` уже вошли в 0.26.0.
+
 ## [0.26.0] - 2026-12-03
 
 Синхронизация снимка OpenAPI Seller API с обновлениями Ozon от 1 и 3 декабря 2026.
