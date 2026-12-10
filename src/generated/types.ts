@@ -1105,7 +1105,7 @@ export interface paths {
         get?: never;
         put?: never;
         /**
-         * Обновление таймера актуальности минимальной цены
+         * Обновить таймер актуальности ограничений для акций и стратегий
          * @description Минимальная цена действует 30 дней после установки.
          *     После этого настройка выключается. Вы можете продлить её: вызовите метод повторно и укажите `product_ids`.
          */
@@ -10390,13 +10390,8 @@ export interface paths {
         get?: never;
         put?: never;
         /**
-         * Проверить доступность доставки для покупателя
-         * @deprecated
-         * @description <aside class="warning">
-         *     Метод устаревает и будет отключён.
-         *     </aside>
-         *
-         *     Проверяет доступность доставки Ozon для покупателя. Не учитывает ограничения по сумме покупки, категории товаров и географии.
+         * Проверить необходимость указания электронной почты покупателя
+         * @description Проверяет, нужно ли указывать электронную почту покупателя для того, чтобы создать заказ.
          */
         post: operations["DeliveryCheck"];
         delete?: never;
@@ -13612,7 +13607,7 @@ export interface components {
             /**
              * @description Список идентификаторов товаров в системе Ozon — `product_id`.
              * @example [
-             *       1234567890
+             *       "1234567890"
              *     ]
              */
             product_ids?: string[];
@@ -28230,7 +28225,7 @@ export interface components {
              *     - `OnSellerClarificationAfterPartialCompensation` — на уточнении у продавца после частичной компенсации;
              *     - `OfferedPartialCompensation` — предложена частичная компенсация;
              *     - `ReturnMoneyApproved` — одобрен возврат денег;
-             *     - `PartialCompensationReturned` — вернули часть денег;
+             *     - `PartialCompensationReturned` — вернули часть денег покупателю;
              *     - `CancelledDisputeNotOpen` — возврат отклонён, спор не открыт;
              *     - `Rejected` — заявка отклонена;
              *     - `CrmRejected` — заявка отклонена Ozon;
@@ -28247,7 +28242,7 @@ export interface components {
              *     - `DisputeYouOpened` — продавец открыл спор;
              *     - `CompensationRejected` — отказано в компенсации;
              *     - `DisputeOpening` — обращение в поддержку отправлено;
-             *     - `CompensationOffered` — ожидает вашего решения по компенсации;
+             *     - `CompensationOffered` — ожидает вашего решения о компенсации;
              *     - `WaitingCompensation` — ожидает компенсации;
              *     - `SendingError` — ошибка при отправке обращения в поддержку;
              *     - `CompensationRejectedBySla` — истёк срок решения;
@@ -28255,7 +28250,12 @@ export interface components {
              *     - `MovingToOzon` — едет на склад Ozon;
              *     - `ReturnedToOzon` — на складе Ozon;
              *     - `MoneyReturnedBySystem` — быстрый возврат;
-             *     - `WaitingShipment` — ожидает отправки.
+             *     - `WaitingShipment` — ожидает отправки;
+             *     - `DisputeClosed` — закрыт спор с покупателем;
+             *     - `NotAccepted` — возврат не приняли в пункте выдачи;
+             *     - `PotentiallyLost` — поиск товара;
+             *     - `WriteOff` — товар списан;
+             *     - `CheckAtPickupPoint` — поиск товара в пункте выдачи.
              */
             visual_status_name?: string;
             /**
@@ -28493,7 +28493,47 @@ export interface components {
             id?: number;
             /** @description Название статуса возврата. */
             display_name?: string;
-            /** @description Системное название статуса возврата. */
+            /**
+             * @description Системное название статуса возврата:
+             *     - `DisputeOpened` — открыт спор с покупателем;
+             *     - `OnSellerApproval` — на согласовании у продавца;
+             *     - `ArrivedAtReturnPlace` — в пункте выдачи;
+             *     - `OnSellerClarification` — на уточнении у продавца;
+             *     - `OnSellerClarificationAfterPartialCompensation` — на уточнении у продавца после частичной компенсации;
+             *     - `OfferedPartialCompensation` — предложена частичная компенсация;
+             *     - `ReturnMoneyApproved` — одобрен возврат денег;
+             *     - `PartialCompensationReturned` — вернули часть денег покупателю;
+             *     - `CancelledDisputeNotOpen` — возврат отклонён, спор не открыт;
+             *     - `Rejected` — заявка отклонена;
+             *     - `CrmRejected` — заявка отклонена Ozon;
+             *     - `Cancelled` — заявка отменена;
+             *     - `Approved` — заявка одобрена продавцом;
+             *     - `ApprovedByOzon` — заявка одобрена Ozon;
+             *     - `ReceivedBySeller` — продавец получил возврат;
+             *     - `MovingToSeller` — возврат на пути к продавцу;
+             *     - `ReturningToSellerByCourier` — курьер везёт возврат продавцу;
+             *     - `Utilizing` — на утилизации;
+             *     - `Utilized` — утилизирован;
+             *     - `MoneyReturned` — покупателю вернули всю сумму;
+             *     - `PartialCompensationInProcess` — одобрен частичный возврат денег;
+             *     - `DisputeYouOpened` — продавец открыл спор;
+             *     - `CompensationRejected` — отказано в компенсации;
+             *     - `DisputeOpening` — обращение в поддержку отправлено;
+             *     - `CompensationOffered` — ожидает вашего решения о компенсации;
+             *     - `WaitingCompensation` — ожидает компенсации;
+             *     - `SendingError` — ошибка при отправке обращения в поддержку;
+             *     - `CompensationRejectedBySla` — истёк срок решения;
+             *     - `CompensationRejectedBySeller` — продавец отказался от компенсации;
+             *     - `MovingToOzon` — едет на склад Ozon;
+             *     - `ReturnedToOzon` — на складе Ozon;
+             *     - `MoneyReturnedBySystem` — быстрый возврат;
+             *     - `WaitingShipment` — ожидает отправки;
+             *     - `DisputeClosed` — закрыт спор с покупателем;
+             *     - `NotAccepted` — возврат не приняли в пункте выдачи;
+             *     - `PotentiallyLost` — поиск товара;
+             *     - `WriteOff` — товар списан;
+             *     - `CheckAtPickupPoint` — поиск товара в пункте выдачи.
+             */
             sys_name?: string;
         };
         /**
@@ -43394,7 +43434,11 @@ export interface components {
             client_phone: string;
         };
         v1DeliveryCheckResponse: {
-            /** @description `true`, если доставка доступна. */
+            /**
+             * @description Необходимость указания электронной почты:
+             *     - `true` — электронную почту указывать не нужно;
+             *     - `false` — укажите электронную почту покупателя в запросе [/v2/order/create](#operation/OrderAPI_OrderCreate) в параметре `buyer.email`.
+             */
             is_possible?: boolean;
         };
         /**
@@ -48176,7 +48220,9 @@ export interface operations {
             content: {
                 /**
                  * @example {
-                 *       "product_ids": 88787267123
+                 *       "product_ids": [
+                 *         "88787267123"
+                 *       ]
                  *     }
                  */
                 "application/json": components["schemas"]["v1ProductActionTimerUpdateRequest"];
