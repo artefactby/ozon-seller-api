@@ -15,8 +15,9 @@
 ### Инструменты
 
 - Node.js `>= 20.19` для локальной разработки и dev toolchain.
-- npm и доступ на публикацию в пакет на npmjs.com.
-- Права на push в GitHub-репозиторий и создание/merge pull request.
+- npm и Git.
+- Права на push и создание pull request в Gitea. Для выпуска нужны права
+  на отправку релизного тега.
 
 ### Пути инструментов
 
@@ -28,21 +29,15 @@
 Пути захардкожены сознательно: двух значений недостаточно, чтобы оправдать
 слой конфигурации.
 
-### Разовая настройка GitHub и npm
+### Рабочий репозиторий и публикация
 
-Автопубликация опирается на GitHub Actions и trusted publishing в npm:
-
-1. npmjs.com → пакет → Settings → Trusted Publisher:
-   `artefactby` / `ozon-seller-api` / `release.yml`.
-2. GitHub → Settings → Actions → General → включить
-   `Allow GitHub Actions to create and approve pull requests`.
-3. Включить branch protection на `main`: обязательный pull request и
-   обязательные проверки. Matrix-джоба CI регистрирует проверки под именами
-   с версией Node, поэтому в списке required checks выбираются фактические
-   имена: `test (20)`, `test (22)`, `test (24)` и `runtime-node18`.
-
-Без этих настроек ветки и PR будут работать, но автооткрытие PR и автопубликация
-могут не сработать.
+- `origin` в рабочей копии указывает на [Artefact/ozon-seller-api](https://git.artefact.by/Artefact/ozon-seller-api).
+  В Gitea ведём разработку, открываем pull request и запускаем CI.
+- Gitea отправляет ветки и теги в [публичное зеркало на GitHub](https://github.com/artefactby/ozon-seller-api).
+  Для GitHub-форков готовый CI находится в `.github/workflows/ci.yml`.
+- На npmjs.com Trusted Publisher привязан к `artefactby` /
+  `ozon-seller-api` / `release.yml`. Отправку в npm выполняет GitHub Actions
+  после появления релизного тега в зеркале.
 
 ## Ежедневная разработка
 
@@ -72,8 +67,8 @@ npm ci
    в `package.json` до merge в `main`.
 6. Откройте pull request в `main`.
 
-Публикацию, тег и GitHub Release запускает только merge в `main`, если версия в
-`package.json` ещё не имеет тега `v<version>`.
+Слияние в `main` запускает проверки в Gitea. Для выпуска владелец проекта
+создаёт релизный тег по шагам в разделе [«Слияние и публикация»](#5-слияние-и-публикация).
 
 ## Синхронизация со спецификацией Ozon
 
@@ -123,16 +118,16 @@ npm run api-sync
 
 Push в ветку `api-sync/**` автоматически запускает:
 
-- `.github/workflows/ci.yml` — проверки;
-- `.github/workflows/create-pr.yml` — открытие pull request в `main`;
+- `.gitea/workflows/ci.yml` — проверки;
+- `.gitea/workflows/create-pr.yml` — открытие pull request в `main`;
   описание pull request включает отчёт синхронизации из тела коммита.
 
 ### 4. Мини-ревью релиза
 
 Выполняется на ветке `api-sync/*` после `npm run api-sync`; в Cursor —
 командой `/api-sync-release`. Задача: сверить обновление, описать его в
-`CHANGELOG.md`, поднять версию, закоммитить и запушить. Публикацию, тег и
-GitHub Release после merge делает CI — их не трогать.
+`CHANGELOG.md`, поднять версию, закоммитить и запушить. Релизный тег
+создаёт владелец проекта после слияния и проверок в Gitea.
 
 #### Входные данные
 
@@ -168,11 +163,10 @@ GitHub Release после merge делает CI — их не трогать.
    Язык — русский, стиль — как в предыдущих записях. Для внешней аудитории не
    указывать источник данных сверки (скриншот, Telegram и т.п.) — фиксировать
    только результат сверки или факт, что она не проводилась.
-5. Поднять `version` в `package.json` (только правка поля, без `npm version` —
-   тег ставит CI).
+5. Поднять `version` в `package.json` без создания релизного тега.
 6. Закоммитить оба файла в стиле истории
    (`Document the OpenAPI sync in CHANGELOG; version X.Y.Z.`) и запушить ветку.
-7. PR готов к merge; после merge релиз произойдёт автоматически.
+7. После слияния дождаться CI на `main`. Выпуск проводится отдельно.
 
 #### Breaking changes
 
@@ -189,22 +183,29 @@ GitHub Release после merge делает CI — их не трогать.
 #### Ограничения мини-ревью
 
 - `src/generated/**` руками не редактировать — только через `npm run codegen`.
-- Никаких `npm publish`, `git tag`, `gh` — релиз делает CI после merge.
+- Задача мини-ревью заканчивается подготовкой PR. Публикация начинается после
+  создания релизного тега владельцем проекта.
 - Никаких реальных Client ID, API-ключей и производственных данных в примерах
   и тексте.
 
-### 5. Merge и публикация
+### 5. Слияние и публикация
 
-После merge pull request в `main` workflow `.github/workflows/release.yml`:
+1. Слейте pull request в `main` в Gitea и дождитесь успешного CI на
+   коммите выпуска. Сверьте его версию с разделом `CHANGELOG.md`.
+2. Когда версия готова к публикации, создайте тег `vX.Y.Z` на этом коммите
+   и отправьте только этот тег в `origin` (Gitea). Отправка тега запускает
+   публикацию после его появления в зеркале.
+3. В [GitHub Actions](https://github.com/artefactby/ozon-seller-api/actions/workflows/release.yml)
+   откройте запуск `Release` для этого тега. Workflow сверяет тег с версией в
+   `package.json`, проверяет принадлежность коммита к `main`, берёт заметки
+   из `CHANGELOG.md`, публикует пакет в npm и создаёт GitHub Release.
+4. После успешного запуска проверьте версию на [npm](https://www.npmjs.com/package/artefactby-ozon-seller-api?activeTab=versions)
+   и запись на странице [GitHub Releases](https://github.com/artefactby/ozon-seller-api/releases).
 
-1. проверяет, что тега `v<version>` ещё нет;
-2. выполняет `npm ci`;
-3. публикует пакет в npm через trusted publishing (OIDC, без токенов);
-4. ставит тег `v<version>`;
-5. создаёт GitHub Release с текстом из текущего раздела `CHANGELOG.md`.
-
-Локально выполнять `git tag`, `gh release create` и `npm publish` в штатном потоке
-не нужно.
+Если тега нет на GitHub, проверьте статус зеркала в Gitea. Если тег появился,
+а запуск `Release` завершился ошибкой, устраните причину и повторите именно
+этот запуск в GitHub Actions. Workflow пропускает уже опубликованную версию и
+существующий GitHub Release. Тег при повторе остаётся на исходном коммите.
 
 ### Манифест поверхности API
 
@@ -263,5 +264,6 @@ HTTP-метода, изменение подписи типа и флага requ
 npm publish --provenance=false
 ```
 
-После ручной публикации тег и GitHub Release всё равно нужно синхронизировать
-осознанно, чтобы состояние репозитория и npm не расходилось.
+После ручной публикации отправьте соответствующий релизный тег из Gitea.
+Когда GitHub Actions снова работает, workflow пропустит публикацию имеющейся
+версии и создаст GitHub Release.
