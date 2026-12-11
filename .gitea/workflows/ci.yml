@@ -19,19 +19,21 @@ jobs:
         # The dev toolchain (vitest 4 / vite 7) needs Node >= 20.19.
         node-version: [20, 22, 24]
     steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - uses: actions/setup-node@v4
-        with:
-          node-version: ${{ matrix.node-version }}
-      - run: npm ci
-      - run: npm run typecheck
-      - run: npm run test
-      - run: npm run build
-      - name: Check npm package contents
-        if: matrix.node-version == 24
-        run: npm pack --dry-run
+      - uses: builtin:checkout
+      - name: Check and build the package
+        env:
+          NODE_VERSION: ${{ matrix.node-version }}
+        run: |
+          docker run --rm --volume "$PWD:/workspace" --workdir /workspace \
+            --env NODE_VERSION "node:${NODE_VERSION}-bookworm-slim" bash -euc '
+              npm ci
+              npm run typecheck
+              npm test
+              npm run build
+              if [ "$NODE_VERSION" = 24 ]; then
+                npm pack --dry-run
+              fi
+            '
 
   # The package claims Node >= 18 (native fetch), which the dev toolchain can no
   # longer run on. Build with a modern Node, then execute the built output on 18
@@ -40,16 +42,12 @@ jobs:
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     runs-on: artefact
     steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-      - run: npm ci
-      - run: npm run build
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 18
-      - run: node --version
-      - run: node scripts/runtime-smoke.mjs
+      - uses: builtin:checkout
+      - name: Build with Node 22
+        run: |
+          docker run --rm --volume "$PWD:/workspace" --workdir /workspace \
+            node:22-bookworm-slim bash -euc 'npm ci && npm run build'
+      - name: Test the built package with Node 18
+        run: |
+          docker run --rm --volume "$PWD:/workspace:ro" --workdir /workspace \
+            node:18-bookworm-slim node scripts/runtime-smoke.mjs
