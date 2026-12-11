@@ -6,7 +6,7 @@
  * regenerates the types, runs the full check suite, writes a review report,
  * commits the generated diff, and pushes the branch. The report doubles as
  * the commit body, which the PR workflow lifts into the pull request
- * description (.github/workflows/create-pr.yml). The CHANGELOG entry and the
+ * description (.gitea/workflows/create-pr.yml). The CHANGELOG entry and the
  * version bump are added on top by the reviewer — see MAINTAINER.md.
  *
  * Breaking changes are detected deterministically by diffing the API-surface
@@ -208,7 +208,7 @@ const report = [
   '   «Мини-ревью релиза»). Данные об обновлении Ozon — текст release notes,',
   '   уведомление из Telegram, скриншот, любой формат — прикладываются при наличии',
   '   как дополнительный слой сверки; их отсутствие мини-ревью не блокирует.',
-  '2. Merge PR — публикация в npm, тег и GitHub Release произойдут автоматически.',
+  '2. После слияния дождитесь CI. Выпуск по тегу описан в MAINTAINER.md.',
   '',
 ].join('\n');
 
