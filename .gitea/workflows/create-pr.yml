@@ -1,0 +1,62 @@
+name: Create sync PR
+
+on:
+  push:
+    branches: ['api-sync/**']
+
+permissions:
+  pull-requests: write
+
+jobs:
+  create-pr:
+    runs-on: artefact
+    steps:
+      - name: Open a Gitea pull request
+        env:
+          GITEA_TOKEN: ${{ secrets.GITEA_TOKEN }}
+          GITEA_API_URL: ${{ github.api_url }}
+          REPOSITORY: ${{ github.repository }}
+          HEAD_BRANCH: ${{ github.ref_name }}
+          COMMIT_MESSAGE: ${{ github.event.head_commit.message }}
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          from urllib.error import HTTPError
+          from urllib.request import Request, urlopen
+
+          branch = os.environ['HEAD_BRANCH']
+          report = os.environ.get('COMMIT_MESSAGE', '').partition('\n\n')[2].strip()
+          body = [
+              f'Автоматически созданный PR из ветки синхронизации `{branch}`.',
+              '',
+              'Перед слиянием обновить `CHANGELOG.md` и версию в `package.json`.',
+          ]
+          if report:
+              body.extend(['', '---', '', report])
+
+          url = f"{os.environ['GITEA_API_URL']}/repos/{os.environ['REPOSITORY']}/pulls"
+          request = Request(
+              url,
+              data=json.dumps({
+                  'base': 'main',
+                  'head': branch,
+                  'title': f"Sync Ozon Seller API ({branch.removeprefix('api-sync/')})",
+                  'body': '\n'.join(body),
+              }).encode('utf-8'),
+              headers={
+                  'Authorization': f"token {os.environ['GITEA_TOKEN']}",
+                  'Content-Type': 'application/json',
+              },
+          )
+
+          try:
+              with urlopen(request, timeout=15) as response:
+                  print(f"Opened {json.load(response)['html_url']}")
+          except HTTPError as error:
+              message = json.load(error).get('message', error.reason)
+              if error.code == 409 and message.startswith('pull request already exists for these targets'):
+                  print('The pull request is already open.')
+              else:
+                  raise SystemExit(f'Gitea returned HTTP {error.code}: {message}') from error
+          PY
