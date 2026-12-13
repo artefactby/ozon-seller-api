@@ -1,0 +1,7 @@
+{
+  "baseBranchPatterns": ["chore"],
+  "automerge": false,
+  "major": {
+    "dependencyDashboardApproval": true
+  }
+}
