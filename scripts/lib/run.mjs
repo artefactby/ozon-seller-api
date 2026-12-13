@@ -13,10 +13,10 @@ import { spawnSync } from 'node:child_process';
  * Runs a command with inherited stdio. On failure invokes `onFail` (a hook
  * for recovery hints), prints the failed command, and exits the process.
  */
-export function run(command, args, { onFail } = {}) {
+export function run(command, args, { onFail, shell = process.platform === 'win32' } = {}) {
   const result = spawnSync(command, args, {
     stdio: 'inherit',
-    shell: process.platform === 'win32',
+    shell,
   });
   if (result.status !== 0) {
     onFail?.();
