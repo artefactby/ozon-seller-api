@@ -15,7 +15,7 @@ export interface paths {
         put?: never;
         /**
          * Получить список ролей и методов по API-ключу
-         * @description Метод для получения информации и ролях и методах, привязанных к API-ключу.
+         * @description Метод для получения информации о ролях и методах, привязанных к API-ключу.
          */
         post: operations["AccessAPI_RolesByToken"];
         delete?: never;
@@ -191,7 +191,7 @@ export interface paths {
          *     [/v4/product/info/limit](#operation/ProductAPI_GetUploadQuota). Если количество загрузок и обновлений товаров
          *     превысит лимит, появится ошибка `item_limit_exceeded`.
          *
-         *     У метода есть лимит на количество операций c товарами в минуту. Если вы превысите лимит, вернётся ошибка `429` с описанием в поле `message` и заголовками:
+         *     У метода есть лимит на количество операций с товарами в минуту. Если вы превысите лимит, вернётся ошибка `429` с описанием в поле `message` и заголовками:
          *     - `Item-Retry-After` — время в минутах до обновления лимита. Для суточного лимита — время до 03:00 по московскому времени.
          *     - `Item-Rate-Limit-Remaining` — остаток операций до следующего сброса лимита.
          *
@@ -399,7 +399,7 @@ export interface paths {
          *
          *     Продавцам из России и СНГ можно копировать товары любой страны.
          *
-         *     У метода есть лимит на количество операций c товарами в минуту и в сутки. Если вы превысите лимит, вернётся ошибка `429` с описанием в поле `message` и заголовками:
+         *     У метода есть лимит на количество операций с товарами в минуту и в сутки. Если вы превысите лимит, вернётся ошибка `429` с описанием в поле `message` и заголовками:
          *     - `Item-Retry-After` — время в минутах до обновления лимита. Для суточного лимита — время до 03:00 по московскому времени.
          *     - `Item-Rate-Limit-Remaining` — остаток операций до следующего сброса лимита.
          *
@@ -425,7 +425,7 @@ export interface paths {
          * Обновить характеристики товара
          * @description Метод позволяет добавлять характеристики и изменять их значения. Изменятся только характеристики, которые вы указали в запросе. Удалить уже заполненные характеристики не получится. Для полного обновления характеристик используйте <a href="#operation/ProductAPI_ImportProductsV3">/v3/product/import</a>.
          *
-         *     У метода есть лимит на количество операций c товарами в минуту и в сутки. Если вы превысите лимит, вернётся ошибка `429` с описанием в поле `message` и заголовками:
+         *     У метода есть лимит на количество операций с товарами в минуту и в сутки. Если вы превысите лимит, вернётся ошибка `429` с описанием в поле `message` и заголовками:
          *     - `Item-Retry-After` — время в минутах до обновления лимита. Для суточного лимита — время до 03:00 по московскому времени.
          *     - `Item-Rate-Limit-Remaining` — остаток операций до следующего сброса лимита.
          *
@@ -478,7 +478,7 @@ export interface paths {
          *
          *     Если вы обновили изображение по ссылке, но ссылка не изменилась, в методе [/v1/product/import/info](#operation/ProductAPI_GetImportProductsInfo) для изображения в параметре `result.items.status` вернётся `skipped`.
          *
-         *     У метода есть лимит на количество операций c товарами в минуту и в сутки. Если вы превысите лимит, вернётся ошибка `429` с описанием в поле `message` и заголовками:
+         *     У метода есть лимит на количество операций с товарами в минуту и в сутки. Если вы превысите лимит, вернётся ошибка `429` с описанием в поле `message` и заголовками:
          *     - `Item-Retry-After` — время в минутах до обновления лимита. Для суточного лимита — время до 03:00 по московскому времени.
          *     - `Item-Rate-Limit-Remaining` — остаток операций до следующего сброса лимита.
          *
@@ -522,7 +522,7 @@ export interface paths {
          *     состав изображений. Скопируйте данные полей `items.images` и `items.color_image`, измените и дополните состав или
          *     порядок при необходимости.
          *
-         *     У метода есть лимит на количество операций c товарами в минуту и в сутки. Если вы превысите лимит, вернётся ошибка `429` с описанием в поле `message` и заголовками:
+         *     У метода есть лимит на количество операций с товарами в минуту и в сутки. Если вы превысите лимит, вернётся ошибка `429` с описанием в поле `message` и заголовками:
          *     - `Item-Retry-After` — время в минутах до обновления лимита. Для суточного лимита — время до 03:00 по московскому времени.
          *     - `Item-Rate-Limit-Remaining` — остаток операций до следующего сброса лимита.
          *
@@ -691,7 +691,7 @@ export interface paths {
          * @description Метод для изменения `offer_id`, привязанных к товарам. Вы можете изменить несколько `offer_id`. Если `offer_id` уже используется для другого товара, вернётся ошибка `OFFER_ID_ALREADY_EXISTS`.
          *     <br> [Подробнее о требованиях к артикулам в Базе знаний продавца](https://seller-edu.ozon.ru/libra/work-with-goods/trebovaniya-k-kartochkam-tovarov/product-information/articyl-tovara#какие-есть-требования-к-артикулу)
          *
-         *     У метода есть лимит на количество операций c товарами в минуту. Если вы превысите лимит, вернётся ошибка `429` с описанием в поле `message` и заголовками:
+         *     У метода есть лимит на количество операций с товарами в минуту. Если вы превысите лимит, вернётся ошибка `429` с описанием в поле `message` и заголовками:
          *     - `Item-Retry-After` — время в минутах до обновления лимита. Для суточного лимита — время до 03:00 по московскому времени.
          *     - `Item-Rate-Limit-Remaining` — остаток операций до следующего сброса лимита.
          *
@@ -737,7 +737,7 @@ export interface paths {
          * Вернуть товар из архива
          * @description Если вы превысите лимит на восстановление, вернётся ошибка `autoarchive_restore_failed`.<br>[Подробнее об управлении товарами в архиве в Базе знаний продавца](https://seller-edu.ozon.ru/libra/work-with-goods/zagruzka-tovarov/created-goods/upravlyat-tovarami-v-arhive)
          *
-         *     У метода есть лимит на количество операций c товарами в минуту и в сутки. Если вы превысите лимит, вернётся ошибка `429` с описанием в поле `message` и заголовками:
+         *     У метода есть лимит на количество операций с товарами в минуту и в сутки. Если вы превысите лимит, вернётся ошибка `429` с описанием в поле `message` и заголовками:
          *     - `Item-Retry-After` — время в минутах до обновления лимита. Для суточного лимита — время до 03:00 по московскому времени.
          *     - `Item-Rate-Limit-Remaining` — остаток операций до следующего сброса лимита.
          *
@@ -974,9 +974,9 @@ export interface paths {
          *       7 декабря 2026 года отключим параметр <code>total</code> в ответе метода. Переключитесь на <code>total_items</code>.
          *     </aside>
          *
-         *     Возвращает информацию о ĸоличестве товаров по схемам FBO, FBS, rFBS и FBP:
-         *       - сĸольĸо единиц есть в наличии,
-         *       - сĸольĸо зарезервировано поĸупателями.
+         *     Возвращает информацию о количестве товаров по схемам FBO, FBS, rFBS и FBP:
+         *       - сколько единиц есть в наличии,
+         *       - сколько зарезервировано покупателями.
          *
          *     Чтобы получить аналитику по остаткам по схеме FBO, используйте метод [/v1/analytics/stocks](#operation/AnalyticsAPI_AnalyticsStocks).
          */
@@ -3578,7 +3578,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Получить статус генерации этикеток для транспортных грузомеcт по идентификатору поставки */
+        /** Получить статус генерации этикеток для транспортных грузомест по идентификатору поставки */
         post: operations["CargoesLabelTransportByOrderStatus"];
         delete?: never;
         options?: never;
@@ -4043,7 +4043,7 @@ export interface paths {
          *     </aside>
          *
          *     Метод для получения перевозок, по которым нужно распечатать штрихкод для отгрузки и документы:
-         *     - для продацов из России — лист отгрузки и транспортную накладную;
+         *     - для продавцов из России — лист отгрузки и транспортную накладную;
          *     - для продавцов из СНГ — акт и транспортную накладную.
          */
         post: operations["PostingAPI_GetCarriageAvailableList"];
@@ -4159,7 +4159,7 @@ export interface paths {
         put?: never;
         /**
          * Этикетки для грузового места
-         * @description Метод создает этикетки для грузового места.
+         * @description Метод создаёт этикетки для грузового места.
          */
         post: operations["PostingAPI_PostingFBSActGetContainerLabels"];
         delete?: never;
@@ -4242,9 +4242,9 @@ export interface paths {
         get?: never;
         put?: never;
         /**
-         * Получить PDF c документами
+         * Получить PDF с документами
          * @description С помощью метода можно получить:
-         *     - продацам из России — лист отгрузки и транспортную накладную;
+         *     - продавцам из России — лист отгрузки и транспортную накладную;
          *     - продавцам из СНГ — акт и транспортную накладную.
          *
          *     Получите список доступных документов для отгрузки в параметре `available_actions` метода [/v1/carriage/get](#operation/CarriageGet).
@@ -4793,7 +4793,7 @@ export interface paths {
          * Указать количество коробок для многокоробочных отправлений
          * @description Метод для передачи количества коробок для отправлений, в которых есть многокоробочные товары.
          *
-         *     Используйте метод при работе по схеме rFBS Агрегатор — c доставкой партнёрами Ozon.
+         *     Используйте метод при работе по схеме rFBS Агрегатор — с доставкой партнёрами Ozon.
          */
         post: operations["PostingAPI_PostingMultiBoxQtySetV3"];
         delete?: never;
@@ -4874,7 +4874,7 @@ export interface paths {
         /**
          * Напечатать этикетку
          * @description <aside class="warning">
-         *     C 5 октября 2026 года метод возвращает новые этикетки для отправлений FBS.<br>
+         *     С 5 октября 2026 года метод возвращает новые этикетки для отправлений FBS.<br>
          *     <a href="https://seller-edu.ozon.ru/libra/fbs/logistics-settings/metody#тестовыи-формат-этикетки">Подробнее о новых этикетках в Базе знаний продавца</a>
          *
          *     Если вы работаете по схеме rFBS или rFBS Express, изучите процесс печати этикетки в <a href="https://seller-edu.ozon.ru/rfbs/scheme-of-work">Базе знаний продавца</a>.
@@ -4906,7 +4906,7 @@ export interface paths {
          * Создать задание на выгрузку этикеток
          * @deprecated
          * @description <aside class="warning">
-         *     C 5 октября 2026 года метод возвращает новые этикетки для отправлений FBS.<br>
+         *     С 5 октября 2026 года метод возвращает новые этикетки для отправлений FBS.<br>
          *     <a href="https://seller-edu.ozon.ru/libra/fbs/logistics-settings/metody#тестовыи-формат-этикетки">Подробнее о новых этикетках в Базе знаний продавца</a>
          *
          *     С 2 ноября 2026 года метод будет отключён. Переключитесь на <a href="#operation/PostingFbsPackageLabelCreate">/v3/posting/fbs/package-label/create</a>.
@@ -4936,7 +4936,7 @@ export interface paths {
          * Создать задание на формирование этикеток
          * @deprecated
          * @description <aside class="warning">
-         *     C 5 октября 2026 года метод возвращает новые этикетки для отправлений FBS.<br>
+         *     С 5 октября 2026 года метод возвращает новые этикетки для отправлений FBS.<br>
          *     <a href="https://seller-edu.ozon.ru/libra/fbs/logistics-settings/metody#тестовыи-формат-этикетки">Подробнее о новых этикетках в Базе знаний продавца</a>
          *
          *     С 2 ноября 2026 года метод будет отключён. Переключитесь на <a href="#operation/PostingFbsPackageLabelCreate">/v3/posting/fbs/package-label/create</a>.
@@ -4998,7 +4998,7 @@ export interface paths {
          * Получить файл с этикетками
          * @deprecated
          * @description <aside class="warning">
-         *     C 5 октября 2026 года метод возвращает новые этикетки для отправлений FBS.<br>
+         *     С 5 октября 2026 года метод возвращает новые этикетки для отправлений FBS.<br>
          *     <a href="https://seller-edu.ozon.ru/libra/fbs/logistics-settings/metody#тестовыи-формат-этикетки">Подробнее о новых этикетках в Базе знаний продавца</a>
          *
          *     С 2 ноября 2026 года метод будет отключён. Переключитесь на <a href="#operation/PostingFbsPackageLabelGet">/v2/posting/fbs/package-label/get</a>.
@@ -5151,7 +5151,7 @@ export interface paths {
         put?: never;
         /**
          * Передать отправление к отгрузке
-         * @description Передает спорные заказы к отгрузке. Статус отправления изменится на `awaiting_deliver`.
+         * @description Передаёт спорные заказы к отгрузке. Статус отправления изменится на `awaiting_deliver`.
          */
         post: operations["PostingAPI_MoveFbsPostingToAwaitingDelivery"];
         delete?: never;
@@ -6267,7 +6267,7 @@ export interface paths {
         put?: never;
         /**
          * Отчёт о взаиморасчётах
-         * @description Используйте метод, чтобы получить отчёт о взаиморасчетах. Соответствует разделу **Финансы → Документы → Аналитические отчеты → Отчет о взаиморасчетах** в личном кабинете.
+         * @description Используйте метод, чтобы получить отчёт о взаиморасчётах. Соответствует разделу **Финансы → Документы → Аналитические отчёты → Отчёт о взаиморасчётах** в личном кабинете.
          */
         post: operations["ReportAPI_CreateMutualSettlementReport"];
         delete?: never;
@@ -9434,7 +9434,7 @@ export interface paths {
         get?: never;
         put?: never;
         /**
-         * Cоздать задание на генерацию этикеток
+         * Создать задание на генерацию этикеток
          * @description Вы можете оставить обратную связь по этому методу в комментариях к [обсуждению](https://dev.ozon.ru/community/1700-FBP-metody/) в сообществе разработчиков Ozon for dev.
          */
         post: operations["FbpAPI_FbpCreateLabel"];
@@ -10124,7 +10124,7 @@ export interface paths {
          * Создать новый чат
          * @description Доступно для продавцов с подпиской [Premium Plus](https://seller-edu.ozon.ru/seller-rating/about-rating/subscription-premium-plus) или [Premium Pro](https://seller-edu.ozon.ru/seller-rating/about-rating/podpiska-premium-pro).
          *
-         *     Создает новый чат с покупателем по отправлению. Например, чтобы уточнить адрес или модель товара.
+         *     Создаёт новый чат с покупателем по отправлению. Например, чтобы уточнить адрес или модель товара.
          *
          *     Для отправлений:
          *     - FBO — начать чат может только покупатель.
@@ -10171,7 +10171,7 @@ export interface paths {
         put?: never;
         /**
          * Данные аналитики
-         * @description Уĸажите период и метриĸи, ĸоторые нужно посчитать. В ответе будет аналитиĸа, сгруппированная по параметру `dimensions`.
+         * @description Укажите период и метрики, которые нужно посчитать. В ответе будет аналитика, сгруппированная по параметру `dimensions`.
          *
          *     Для продавцов без подписки [Premium Plus](https://seller-edu.ozon.ru/seller-rating/about-rating/subscription-premium-plus):
          *     - доступны данные за последние 3 месяца;
@@ -11416,7 +11416,7 @@ export interface components {
              * Format: int64
              * @description Идентификатор типа товара.
              *     Значения можно получить из такого же параметра `type_id` в ответе метода [/v1/description-category/tree](#operation/DescriptionCategoryAPI_GetTree).
-             *     При заполнении этого параметра можно не указывать в `attibutes ` атрибут с параметром `id:8229`, `type_id` будет использоваться в приоритете.
+             *     При заполнении этого параметра можно не указывать в `attributes` атрибут с параметром `id:8229`, `type_id` будет использоваться в приоритете.
              */
             type_id: number;
             /**
@@ -11518,7 +11518,7 @@ export interface components {
              *     - `pending` — товар в очереди на обработку;
              *     - `imported` — товар успешно загружен;
              *     - `failed` — товар загружен с ошибками;
-             *     - `skipped` — товар не был обновлен, так как запрос не содержал изменений.
+             *     - `skipped` — товар не был обновлён, так как запрос не содержал изменений.
              */
             status?: string;
             /** @description Массив ошибок. */
@@ -11851,7 +11851,7 @@ export interface components {
         };
         /** object */
         v1GetProductRatingBySkuRequest: {
-            /** @description Идентификаторы товаров в системе Ozon — SKU,  для которых нужно вернуть контент-рейтинг. */
+            /** @description Идентификаторы товаров в системе Ozon — SKU, для которых нужно вернуть контент-рейтинг. */
             skus: unknown;
         };
         /** object */
@@ -11884,7 +11884,7 @@ export interface components {
             conditions?: unknown;
             /** @description Количество атрибутов, которые нужно заполнить для получения максимального балла в этой группе характеристик. */
             improve_at_least?: number;
-            /** @description Cписок атрибутов, заполнение которых может увеличить контент-рейтинг товара. */
+            /** @description Список атрибутов, заполнение которых может увеличить контент-рейтинг товара. */
             improve_attributes?: unknown;
             /** @description Идентификатор группы. */
             key?: string;
@@ -12757,7 +12757,7 @@ export interface components {
         };
         /** object */
         productProductArchiveRequest: {
-            /** @description Список идентификаторов товаров в системе Ozon — `product_id`.  Вы можете передать до 100 идентификаторов за раз. */
+            /** @description Список идентификаторов товаров в системе Ozon — `product_id`. Вы можете передать до 100 идентификаторов за раз. */
             product_id: number[];
         };
         /** object */
@@ -12768,7 +12768,7 @@ export interface components {
         /** object */
         productProductUnarchiveRequest: {
             /**
-             * @description Список идентификаторов товаров в системе Ozon — `product_id`.  Вы можете передать до 100 идентификаторов за раз.
+             * @description Список идентификаторов товаров в системе Ozon — `product_id`. Вы можете передать до 100 идентификаторов за раз.
              *
              *     В сутки можно восстановить из архива не больше 100 товаров, которые были архивированы автоматически.
              *     Лимит обновляется в 03:00 по московскому времени.
@@ -13595,7 +13595,7 @@ export interface components {
              * @description Идентификатор товара в системе Ozon — `product_id`.
              */
             product_id?: number;
-            /** @description Если информации о товаре успешно обновлена — `true`. */
+            /** @description Если информация о товаре успешно обновлена — `true`. */
             updated?: boolean;
         };
         /** object */
@@ -14881,7 +14881,7 @@ export interface components {
             requested_quantity_max?: number;
             /**
              * Format: double
-             * @description Цена по заявке c региональной наценкой.
+             * @description Цена по заявке с региональной наценкой.
              */
             requested_price_with_fee?: number;
             /**
@@ -16640,7 +16640,7 @@ export interface components {
             /**
              * @description Статус склада.
              *
-             *     Соответствие статусов склада со статусами с личном кабинете:
+             *     Соответствие статусов склада статусам в личном кабинете:
              *
              *     | Статус Seller&nbsp;API | Статус в личном кабинете |
              *     |---|---|
@@ -16744,7 +16744,7 @@ export interface components {
             template_id?: number;
             /**
              * Format: date-time
-             * @description Дата и время последнего обновления метода метода доставки.
+             * @description Дата и время последнего обновления метода доставки.
              */
             updated_at?: string;
             /**
@@ -16884,7 +16884,7 @@ export interface components {
             tpl_integration_type?: string;
             /**
              * Format: date-time
-             * @description Дата и время последнего обновления метода метода доставки.
+             * @description Дата и время последнего обновления метода доставки.
              */
             updated_at?: string;
             /**
@@ -17093,7 +17093,7 @@ export interface components {
              */
             cut_in_time?: number;
             first_mile?: components["schemas"]["WarehouseFirstMile"];
-            /** @description Признак подключения доверительной приемки. */
+            /** @description Признак подключения доверительной приёмки. */
             has_entrusted_acceptance?: boolean;
             /** @description Признак наличия лимита минимального количества заказов. `true`, если лимит есть. */
             has_postings_limit?: boolean;
@@ -17491,7 +17491,7 @@ export interface components {
              *       - `coordinates not provided` — координаты не переданы;
              *       - `invalid coordinates, must have two points in coordinate` — в какой-то точке передана только широта или долгота, нужно передать две точки;
              *       - `the first and last points in loop must be same` — первая и последняя точка не совпадают (по стандартным правилам geojson точки должны совпадать);
-             *       - `non-full loops must have at least 4 unique vertices for polygons` — для полигона передано менее четырех точек.
+             *       - `non-full loops must have at least 4 unique vertices for polygons` — для полигона передано менее четырёх точек.
              */
             message?: string;
         };
@@ -17672,7 +17672,7 @@ export interface components {
             /** @description Список акций. */
             actions?: string[];
             /**
-             * @description Валюта ваших цен. Cовпадает с валютой, которая установлена в настройках личного кабинета.
+             * @description Валюта ваших цен. Совпадает с валютой, которая установлена в настройках личного кабинета.
              *
              *     Возможные значения:
              *       - `RUB` — российский рубль,
@@ -17761,7 +17761,7 @@ export interface components {
             /** @description Идентификатор товара в системе продавца — артикул. */
             offer_id?: string;
             /**
-             * @description Валюта ваших цен. Cовпадает с валютой, которая установлена в настройках личного кабинета.
+             * @description Валюта ваших цен. Совпадает с валютой, которая установлена в настройках личного кабинета.
              *
              *     Возможные значения:
              *       - `RUB` — российский рубль,
@@ -18183,7 +18183,7 @@ export interface components {
             /** @description Список акций. */
             actions?: string[];
             /**
-             * @description Валюта ваших цен. Cовпадает с валютой, которая установлена в настройках личного кабинета.
+             * @description Валюта ваших цен. Совпадает с валютой, которая установлена в настройках личного кабинета.
              *
              *     Возможные значения:
              *       - `RUB` — российский рубль,
@@ -18977,7 +18977,7 @@ export interface components {
              *       - `INCOMPATIBLE_ORDER_FLOW` — неверный статус интервала поставки;
              *       - `SET_TIMESLOT_DEADLINE_EXCEED` — заявка на поставку просрочена;
              *       - `OUT_OF_ALLOWED_RANGE` — вы ввели некорректное значение интервала поставки;
-             *       - `ORDER_NOT_BELONG_CONTRACTOR` — заявка создана другим юридическом лицом, работать с ней не получится;
+             *       - `ORDER_NOT_BELONG_CONTRACTOR` — заявка создана другим юридическим лицом, работать с ней не получится;
              *       - `ORDER_NOT_BELONG_COMPANY` — заявка не принадлежит вашему кабинету, работать с ней не получится;
              *       - `UPDATE_TIMESLOT_ERROR_PICKUP_ORDER_LIMIT_EXCEEDED` — превышен суточный лимит на создание заявок на поставку курьером;
              *       - `UPDATE_TIMESLOT_ERROR_LIMIT_OF_CHANGING_TIMESLOT_EXCEEDED` — превышен лимит изменения интервала доставки.
@@ -19020,7 +19020,7 @@ export interface components {
              *       - `UNSPECIFIED` — статус заявки не указан;
              *       - `INVALID_ORDER_STATE` — неверный статус заявки;
              *       - `VEHICLE_NOT_REQUIRED` — указывать данные автомобиля необязательно;
-             *       - `ORDER_NOT_BELONG_CONTRACTOR` — заявка создана другим юридическом лицом, работать с ней не получится;
+             *       - `ORDER_NOT_BELONG_CONTRACTOR` — заявка создана другим юридическим лицом, работать с ней не получится;
              *       - `ORDER_NOT_BELONG_COMPANY` — заявка не принадлежит вашему кабинету, работать с ней не получится.
              */
             error_reasons?: components["schemas"]["v1SetVehicleError"][];
@@ -19050,7 +19050,7 @@ export interface components {
              *     - `UNSPECIFIED` — статус не указан;
              *     - `INVALID_ORDER_STATE` — неверный статус заявки;
              *     - `VEHICLE_NOT_REQUIRED` — указывать данные автомобиля необязательно;
-             *     - `ORDER_NOT_BELONG_CONTRACTOR` — заявка создана другим юридическом лицом, работать с ней не получится;
+             *     - `ORDER_NOT_BELONG_CONTRACTOR` — заявка создана другим юридическим лицом, работать с ней не получится;
              *     - `ORDER_NOT_BELONG_COMPANY` — заявка не принадлежит вашему кабинету, работать с ней не получится.
              */
             errors?: components["schemas"]["v1SetVehicleError"][];
@@ -19090,7 +19090,7 @@ export interface components {
          *     - `REPORTS_CONFIRMATION_AWAITING` — согласование актов;
          *     - `REPORT_REJECTED` — спор;
          *     - `COMPLETED` — завершена;
-         *     - `REJECTED_AT_SUPPLY_WAREHOUSE` — отказано в приемке;
+         *     - `REJECTED_AT_SUPPLY_WAREHOUSE` — отказано в приёмке;
          *     - `CANCELLED` — отменена;
          *     - `OVERDUE` — просрочена.
          * @default UNSPECIFIED
@@ -19601,7 +19601,7 @@ export interface components {
         /**
          * @description Тип поставки:
          *      - `DROPOFF` — отгрузка заказов в пункт приёма;
-         *      - `PICKUP`— отгрузка заказов курьеру.
+         *      - `PICKUP` — отгрузка заказов курьеру.
          * @default DROPOFF
          * @enum {string}
          */
@@ -19678,7 +19678,7 @@ export interface components {
              *      - `SKU_WITH_UTD_REQUIRED_TAG_NOT_ALLOWED` — товар с обязательным тегом UTD не разрешён;
              *      - `CORRUPTED_ASSORTMENT` — не получилось добавить товар в заявку;
              *      - `STORAGE_BELARUS_SKU_HAS_NO_ANY_FEACN` — у товара для хранения в Беларуси нет кода ТН ВЭД;
-             *      - `STORAGE_BELARUS_SKU_HAS_NO_SELLER_FEACN`— у товара для хранения в Беларуси нет кода ТН ВЭД продавца;
+             *      - `STORAGE_BELARUS_SKU_HAS_NO_SELLER_FEACN` — у товара для хранения в Беларуси нет кода ТН ВЭД продавца;
              *      - `TRACEABLE_SKU_HAS_NO_GTIN_BARCODE` — у товара нет штрихкода GTIN;
              *      - `TRACEABLE_SKU_HAS_NO_MEASUREMENT_UNIT_QUANTITY` — у товара нет указанного количества в единицах;
              *      - `SKU_HAS_INVALID_HS_CODE` — у товара некорректный HS-код;
@@ -20388,7 +20388,7 @@ export interface components {
          * @description Тип ассортимента грузоместа:
          *     - `UNSPECIFIED` — не определён;
          *     - `MONO` — палета-моно или коробка-моно;
-         *     - `MIX` —  палета-микс или коробка-микс;
+         *     - `MIX` — палета-микс или коробка-микс;
          *     - `NONE` — отсутствует.
          * @default UNSPECIFIED
          * @enum {string}
@@ -20654,7 +20654,7 @@ export interface components {
         };
         /**
          * @description Тип удаления транспортного грузоместа:
-         *      - `UNBIND_CONTAINED_CARGOES` —  удалить только транспортное грузоместо и отвязать от него все грузоместа;
+         *      - `UNBIND_CONTAINED_CARGOES` — удалить только транспортное грузоместо и отвязать от него все грузоместа;
          *      - `DELETE_CONTAINED_CARGOES` — удалить транспортное грузоместо вместе с грузоместами.
          * @enum {string}
          */
@@ -21137,7 +21137,7 @@ export interface components {
              * @description Причина, по которой не удалось отменить заявку на поставку:
              *       - `INVALID_ORDER_STATE` — неверный статус заявки на поставку.
              *       - `ORDER_IS_VIRTUAL` — заявка виртуальная.
-             *       - `ORDER_DOES_NOT_BELONG_TO_CONTRACTOR` —  заявка на поставку не принадлежит вашему юридическому лицу.
+             *       - `ORDER_DOES_NOT_BELONG_TO_CONTRACTOR` — заявка на поставку не принадлежит вашему юридическому лицу.
              *       - `ORDER_DOES_NOT_BELONG_TO_COMPANY` — заявка на поставку не принадлежит продавцу.
              *       - `OTHER_ASYNCHRONOUS_OPERATION_IN_PROGRESS` — заявка на поставку в процессе отмены.
              */
@@ -21545,7 +21545,7 @@ export interface components {
              *      - `UNSPECIFIED` — не определена;
              *      - `SOME_SERVICE_ERROR` — ошибка при редактировании поставки;
              *      - `ORDER_SKU_LIMIT` — количество товаров в поставке больше 5000;
-             *      - `INVALID_QUANTITY_OR_QUANT` —  некорректное количество товара или грузомест;
+             *      - `INVALID_QUANTITY_OR_QUANT` — некорректное количество товара или грузомест;
              *      - `ORDER_ALREADY_CREATED` — заказ уже создан;
              *      - `ORDER_CREATION_IN_PROGRESS` — создание заказа в процессе;
              *      - `DRAFT_DOES_NOT_EXIST` — черновик не существует;
@@ -21603,7 +21603,7 @@ export interface components {
              *       - `UNSPECIFIED` — не определена;
              *       - `SOME_SERVICE_ERROR` — ошибка при редактировании поставки;
              *       - `ORDER_SKU_LIMIT` — количество товаров в поставке больше 5000;
-             *       - `INVALID_QUANTITY_OR_QUANT` —  некорректное количество товара или грузомест;
+             *       - `INVALID_QUANTITY_OR_QUANT` — некорректное количество товара или грузомест;
              *       - `ORDER_ALREADY_CREATED` — заказ уже создан;
              *       - `ORDER_CREATION_IN_PROGRESS` — создание заказа в процессе;
              *       - `DRAFT_DOES_NOT_EXIST` — черновик не существует;
@@ -21884,7 +21884,7 @@ export interface components {
              *     - `INVALID_SUPPLY_STATE` — неверный статус поставки;
              *     - `SUPPLY_IS_FINALIZED` — нельзя редактировать поставку;
              *     - `CARGO_IDS_NOT_FOUND` — грузоместа не найдены;
-             *     - `TRANSPORT_CARGO_IDS_NOT_FOUND` — траспортные грузоместа не найдены;
+             *     - `TRANSPORT_CARGO_IDS_NOT_FOUND` — транспортные грузоместа не найдены;
              *     - `ETTN_IS_UPLOADED` — нельзя редактировать поставку с загруженной эТТН.
              */
             error_reasons?: components["schemas"]["cargoes.v1.CargoesTransportBindResponse.ErrorReasons.Enum"][];
@@ -21917,7 +21917,7 @@ export interface components {
              *     - `INVALID_SUPPLY_STATE` — неверный статус поставки;
              *     - `SUPPLY_IS_FINALIZED` — нельзя редактировать поставку;
              *     - `CARGO_IDS_NOT_FOUND` — грузоместа не найдены;
-             *     - `TRANSPORT_CARGO_IDS_NOT_FOUND` — траспортные грузоместа не найдены;
+             *     - `TRANSPORT_CARGO_IDS_NOT_FOUND` — транспортные грузоместа не найдены;
              *     - `ETTN_IS_UPLOADED` — нельзя редактировать поставку с загруженной эТТН.
              */
             error_reasons?: components["schemas"]["cargoes.v1.CargoesTransportBindStatusResponse.ErrorReasons.Enum"][];
@@ -22158,7 +22158,7 @@ export interface components {
              */
             sku?: number;
             /**
-             * @description Валюта ваших цен. Cовпадает с валютой, которая установлена в настройках личного кабинета.
+             * @description Валюта ваших цен. Совпадает с валютой, которая установлена в настройках личного кабинета.
              *
              *     Возможные значения:
              *       - `RUB` — российский рубль,
@@ -23404,7 +23404,7 @@ export interface components {
              */
             id?: number;
             /**
-             * @description Cтатус формирования документов:
+             * @description Статус формирования документов:
              *     - `FORMING` — ещё не готовы,
              *     - `FORMED` — сформированы успешно,
              *     - `CONFIRMED` — подписаны Ozon,
@@ -23664,7 +23664,7 @@ export interface components {
         PostingFBSActCheckStatusResponseStatus: {
             /** @description Тип документов. */
             act_type?: string;
-            /** @description Массив c номерами отправлений, которые добавлены в перевозку. Эти отправления нужно передать сегодня. */
+            /** @description Массив с номерами отправлений, которые добавлены в перевозку. Эти отправления нужно передать сегодня. */
             added_to_act?: string[];
             /** @description Массив с номерами отправлений, которые не попали в перевозку. Такие отправления нужно передавать со следующей отгрузкой. */
             removed_from_act?: string[];
@@ -24423,7 +24423,7 @@ export interface components {
              *     - `seller` — отменено продавцом;
              *     - `client` или `customer` — отменено покупателем;
              *     - `ozon` — отменено Ozon;
-             *     - `system`— отменено системой;
+             *     - `system` — отменено системой;
              *     - `delivery` — отменено службой доставки.
              */
             cancellation_type?: string;
@@ -24600,7 +24600,7 @@ export interface components {
         };
         /**
          * object
-         * @description Cписок продуктов, для которых нужно передать страну-изготовителя, номер грузовой таможенной декларации (ГТД), регистрационный номер партии товара (РНПТ), маркировку «Честный ЗНАК», другие маркировки или вес, чтобы перевести отправление в следующий статус.
+         * @description Список продуктов, для которых нужно передать страну-изготовителя, номер грузовой таможенной декларации (ГТД), регистрационный номер партии товара (РНПТ), маркировку «Честный ЗНАК», другие маркировки или вес, чтобы перевести отправление в следующий статус.
          */
         v3FbsPostingRequirementsV3: {
             /** @description Список идентификаторов товаров (SKU), для которых нужно изменить страну-изготовитель. Чтобы изменить страну-изготовитель, используйте методы [/v2/posting/fbs/product/country/list](#operation/PostingAPI_ListCountryProductFbsPostingV2) и [/v2/posting/fbs/product/country/set](#operation/PostingAPI_SetCountryProductFbsPostingV2). */
@@ -24733,7 +24733,7 @@ export interface components {
              *     - `customer_phone_available` — телефон покупателя;
              *     - `has_weight_products` — весовые товары в отправлении;
              *     - `hide_region_and_city` — скрыть регион и город покупателя в отчёте;
-             *     - `invoice_get` —  получить информацию из счёта-фактуры;
+             *     - `invoice_get` — получить информацию из счёта-фактуры;
              *     - `invoice_send` — создать счёт-фактуру;
              *     - `invoice_update` — отредактировать счёт-фактуру;
              *     - `label_download_big` — скачать большую этикетку;
@@ -24743,7 +24743,7 @@ export interface components {
              *     - `non_int_delivering` — перевести в статус «Доставляется»;
              *     - `non_int_last_mile` — перевести в статус «Курьер в пути»;
              *     - `product_cancel` — отменить часть товаров в отправлении;
-             *     - `set_cutoff` — необходимо указать дату отгрузки, воспользуйтесь методом [/v1/posting/cutoff/set](#operation/PostingAPI_SetPostingCutoff);
+             *     - `set_cutoff` — необходимо указать дату отгрузки — воспользуйтесь методом [/v1/posting/cutoff/set](#operation/PostingAPI_SetPostingCutoff);
              *     - `set_timeslot` — изменить время доставки покупателю;
              *     - `set_track_number` — указать или изменить трек-номер;
              *     - `ship_async_in_process` — отправление собирается;
@@ -24880,7 +24880,7 @@ export interface components {
             status?: string;
             /**
              * @description Подстатус отправления:
-             *     - `posting_acceptance_in_progress`— идёт приёмка,
+             *     - `posting_acceptance_in_progress` — идёт приёмка,
              *     - `posting_in_arbitration` — арбитраж,
              *     - `posting_created` — создано,
              *     - `posting_in_carriage` — в перевозке,
@@ -25494,7 +25494,7 @@ export interface components {
              *     - `customer_phone_available` — телефон покупателя;
              *     - `has_weight_products` — весовые товары в отправлении;
              *     - `hide_region_and_city` — скрыть регион и город покупателя в отчёте;
-             *     - `invoice_get` —  получить информацию из счёта-фактуры;
+             *     - `invoice_get` — получить информацию из счёта-фактуры;
              *     - `invoice_send` — создать счёт-фактуру;
              *     - `invoice_update` — отредактировать счёт-фактуру;
              *     - `label_download_big` — скачать большую этикетку;
@@ -25656,7 +25656,7 @@ export interface components {
             status?: string;
             /**
              * @description Подстатус отправления:
-             *     - `posting_acceptance_in_progress`— идёт приёмка;
+             *     - `posting_acceptance_in_progress` — идёт приёмка;
              *     - `posting_in_arbitration` — арбитраж;
              *     - `posting_created` — создано;
              *     - `posting_in_carriage` — в перевозке;
@@ -26353,7 +26353,7 @@ export interface components {
              *     - `customer_phone_available` — телефон покупателя;
              *     - `has_weight_products` — весовые товары в отправлении;
              *     - `hide_region_and_city` — скрыть регион и город покупателя в отчёте;
-             *     - `invoice_get` —  получить информацию из счёта-фактуры;
+             *     - `invoice_get` — получить информацию из счёта-фактуры;
              *     - `invoice_send` — создать счёт-фактуру;
              *     - `invoice_update` — отредактировать счёт-фактуру;
              *     - `label_download_big` — скачать большую этикетку;
@@ -26515,7 +26515,7 @@ export interface components {
             status?: string;
             /**
              * @description Подстатус отправления:
-             *     - `posting_acceptance_in_progress`— идёт приёмка;
+             *     - `posting_acceptance_in_progress` — идёт приёмка;
              *     - `posting_in_arbitration` — арбитраж;
              *     - `posting_created` — создано;
              *     - `posting_in_carriage` — в перевозке;
@@ -26587,7 +26587,7 @@ export interface components {
             legal_info?: boolean;
             /** @description Добавить в ответ данные о продуктах и их экземплярах. */
             product_exemplars?: boolean;
-            /** @description Добавить в ответ номера связанных отправлений. Связанные отправления — те, на которое было разделено родительское отправление при сборке. */
+            /** @description Добавить в ответ номера связанных отправлений. Связанные отправления — те, на которые было разделено родительское отправление при сборке. */
             related_postings?: boolean;
             /** @description Выполнить транслитерацию возвращаемых значений. */
             translit?: boolean;
@@ -26856,7 +26856,7 @@ export interface components {
              *     - `customer_phone_available` — телефон покупателя;
              *     - `has_weight_products` — весовые товары в отправлении;
              *     - `hide_region_and_city` — скрыть регион и город покупателя в отчёте;
-             *     - `invoice_get` —  получить информацию из счёта-фактуры;
+             *     - `invoice_get` — получить информацию из счёта-фактуры;
              *     - `invoice_send` — создать счёт-фактуру;
              *     - `invoice_update` — отредактировать счёт-фактуру;
              *     - `label_download_big` — скачать большую этикетку;
@@ -26866,7 +26866,7 @@ export interface components {
              *     - `non_int_delivering` — перевести в статус «Доставляется»;
              *     - `non_int_last_mile` — перевести в статус «Курьер в пути»;
              *     - `product_cancel` — отменить часть товаров в отправлении;
-             *     - `set_cutoff` — необходимо указать дату отгрузки, воспользуйтесь методом [/v1/posting/cutoff/set](#operation/PostingAPI_SetPostingCutoff);
+             *     - `set_cutoff` — необходимо указать дату отгрузки — воспользуйтесь методом [/v1/posting/cutoff/set](#operation/PostingAPI_SetPostingCutoff);
              *     - `set_timeslot` — изменить время доставки покупателю;
              *     - `set_track_number` — указать или изменить трек-номер;
              *     - `ship_async_in_process` — отправление собирается;
@@ -27749,7 +27749,7 @@ export interface components {
             /** @description Идентификатор товара в системе продавца — артикул. */
             offer_id?: string;
             /**
-             * @description Валюта ваших цен. Cовпадает с валютой, которая установлена в настройках личного кабинета.
+             * @description Валюта ваших цен. Совпадает с валютой, которая установлена в настройках личного кабинета.
              *
              *     Возможные значения:
              *       - `RUB` — российский рубль,
@@ -28127,7 +28127,7 @@ export interface components {
         v2GetConditionalCancellationListV2Response: {
             /**
              * Format: int64
-             * @description Cчётчик заявок в статусе `ON_APPROVAL`.
+             * @description Счётчик заявок в статусе `ON_APPROVAL`.
              */
             counter?: number;
             /**
@@ -28628,11 +28628,11 @@ export interface components {
             return_reason_name?: string;
             /**
              * @description Тип возврата:
-             *     `Cancellation` - отмена (до вручения);
-             *     `FullReturn` - полный отказ при вручении;
-             *     `PartialReturn` - частичный отказ при вручении;
-             *     `ClientReturn` - клиентский возврат (после вручения);
-             *     `Unknown` - технический возврат.
+             *     `Cancellation` — отмена до вручения;
+             *     `FullReturn` — полный отказ при вручении;
+             *     `PartialReturn` — частичный отказ при вручении;
+             *     `ClientReturn` — клиентский возврат после вручения;
+             *     `Unknown` — технический возврат.
              */
             type?: string;
             /**
@@ -28917,8 +28917,8 @@ export interface components {
             value?: string;
         };
         /**
-         * @description Cхема доставки:
-         *      - `GIVEOUT_DELIVERY_SCHEMA_UNSPECIFIED` — не определёна, напишите в поддержку.
+         * @description Схема доставки:
+         *      - `GIVEOUT_DELIVERY_SCHEMA_UNSPECIFIED` — не определена, напишите в поддержку.
          *      - `GIVEOUT_DELIVERY_SCHEMA_FBO` — FBO.
          *      - `GIVEOUT_DELIVERY_SCHEMA_FBS` — FBS.
          */
@@ -29416,7 +29416,7 @@ export interface components {
              * Format: int32
              * @description Количество значений на странице:
              *       - по умолчанию — 100,
-             *       - маĸсимальное значение — 1000.
+             *       - максимальное значение — 1000.
              */
             page_size: number;
             report_type?: components["schemas"]["ReportListRequestReportType"];
@@ -29787,7 +29787,7 @@ export interface components {
         };
         GetFinanceBalanceV1ResponseService: {
             amount?: components["schemas"]["v1GetFinanceBalanceV1ResponseServicesMoney"];
-            /** @description Cистемное название услуги. */
+            /** @description Системное название услуги. */
             name?: string;
         };
         /** @description Информация о доходах и расходах. */
@@ -29857,12 +29857,12 @@ export interface components {
         financev3Period: {
             /**
              * Format: date-time
-             * @description Дата, с ĸоторой рассчитывается отчёт.
+             * @description Дата, с которой рассчитывается отчёт.
              */
             from: string;
             /**
              * Format: date-time
-             * @description Дата, по ĸоторую рассчитывается отчёт.
+             * @description Дата, по которую рассчитывается отчёт.
              */
             to: string;
         };
@@ -31074,7 +31074,7 @@ export interface components {
              *       - `OperationAgentDeliveredToCustomerCanceled` — доставка покупателю — исправленное начисление;
              *       - `OperationAgentStornoDeliveredToCustomer` — доставка покупателю — отмена начисления;
              *       - `OperationClaim` — начисление по претензии;
-             *       - `OperationCorrectionSeller` — инвентаризация взаиморасчетов;
+             *       - `OperationCorrectionSeller` — инвентаризация взаиморасчётов;
              *       - `OperationDefectiveWriteOff` — компенсация за повреждённый на складе товар;
              *       - `OperationItemReturn` — доставка и обработка возврата, отмены, невыкупа;
              *       - `OperationLackWriteOff` — компенсация за утерянный на складе товар;
@@ -31118,7 +31118,7 @@ export interface components {
              *       - `transferDelivery` — стоимость доставки,
              *       - `other` — прочее.
              *
-             *     Некоторые операции могут быть разделены во времени. Например, при приёме возврата от покупателя списывается стоимость товара и возвращается комиссия, а когда товар возвращается на склад, взимается стоимость услуга по обработке возврата.
+             *     Некоторые операции могут быть разделены во времени. Например, при приёме возврата от покупателя списывается стоимость товара и возвращается комиссия, а когда товар возвращается на склад, взимается стоимость услуги по обработке возврата.
              */
             transaction_type?: string;
         } & (unknown | unknown);
@@ -31183,7 +31183,7 @@ export interface components {
              *       - `ItemAdvertisementForSupplierLogistic` — доставка товаров на склад Ozon — кросс-докинг.
              *       - `OperationMarketplaceServiceStorage` — размещения товаров.
              *       - `MarketplaceMarketingActionCostItem` — продвижение товаров.
-             *       - `MarketplaceServiceItemInstallment` — продвижениe и продажа в рассрочку.
+             *       - `MarketplaceServiceItemInstallment` — продвижение и продажа в рассрочку.
              *       - `MarketplaceServiceItemMarkingItems` — обязательная маркировка товаров.
              *       - `MarketplaceServiceItemFlexiblePaymentSchedule` — гибкий график выплат.
              *       - `MarketplaceServiceItemReturnFromStock` — комплектация товаров для вывоза продавцом.
@@ -32089,7 +32089,7 @@ export interface components {
             exemplar_keys?: string[];
             /**
              * Format: int32
-             * @description Количество кодов цифрового товара, которые вы передаёте покупателю. <br><br>  Сумма значений в параметрах `exemplar_qty ` и `not_available_exemplar_qty` должна равняться количеству кодов в заказе. Получите это значение в параметре `required_qty_for_digital_code` в ответе метода [/v1/posting/digital/list](#operation/ListPostingCodes).
+             * @description Количество кодов цифрового товара, которые вы передаёте покупателю. <br><br> Сумма значений в параметрах `exemplar_qty ` и `not_available_exemplar_qty` должна равняться количеству кодов в заказе. Получите это значение в параметре `required_qty_for_digital_code` в ответе метода [/v1/posting/digital/list](#operation/ListPostingCodes).
              */
             exemplar_qty: number;
             /**
@@ -32248,7 +32248,7 @@ export interface components {
         };
         PostingPostingProduct: {
             /**
-             * @description Валюта ваших цен. Cовпадает с валютой, которая установлена в настройках личного кабинета.
+             * @description Валюта ваших цен. Совпадает с валютой, которая установлена в настройках личного кабинета.
              *
              *     Возможные значения:
              *
@@ -33397,7 +33397,7 @@ export interface components {
         /**
          * @description Тип компенсации:
          *     - `NO_COMPENSATION` — без компенсации;
-         *     - `PRELIMINARY_COMPENSATION` — предварительная  компенсация;
+         *     - `PRELIMINARY_COMPENSATION` — предварительная компенсация;
          *     - `CLOSED_COMPENSATION` — выплаченная компенсация.
          * @enum {string}
          */
@@ -33550,8 +33550,8 @@ export interface components {
          *      - `AIV` — средняя стоимость одного проданного товара;
          *      - `AIV_GROWTH` — рост средней стоимости товара в процентах;
          *      - `SELLERS` — количество уникальных продавцов в категории или сегменте;
-         *      - `BRANDS` — количество  уникальных брендов в категории или сегменте;
-         *      - `CLUSTERS` — кластры, регионы или города с похожими характеристиками продаж;
+         *      - `BRANDS` — количество уникальных брендов в категории или сегменте;
+         *      - `CLUSTERS` — кластеры, регионы или города с похожими характеристиками продаж;
          *      - `CATEGORY_SHARE` — доля категории в общем объёме продаж;
          *      - `LEADER_SHARE` — доля лидера по продажам;
          *      - `BUYOUT` — процент выкупа товаров.
@@ -35070,7 +35070,7 @@ export interface components {
             /** @description Валюта. */
             currency?: string;
         };
-        /** @description Коммисия за отправление. */
+        /** @description Комиссия за отправление. */
         "posting.v1.GetFbpPostingResponse.Posting.FinancialData.Products.PostingCommission": {
             /**
              * Format: double
@@ -35235,7 +35235,7 @@ export interface components {
              *     - `posting_in_carriage` — в перевозке;
              *     - `posting_not_in_carriage` — не добавлено в перевозку;
              *     - `posting_registered` — зарегистрировано;
-             *     - `posting_transferring_to_delivery`, если `status = awaiting_deliver` —  передаётся в доставку;
+             *     - `posting_transferring_to_delivery`, если `status = awaiting_deliver` — передаётся в доставку;
              *     - `posting_transferring_to_delivery`, если `status = awaiting_registration` — передаётся курьеру;
              *     - `posting_awaiting_passport_data` — ожидает паспортных данных;
              *     - `posting_awaiting_registration` — ожидает регистрации;
@@ -35555,7 +35555,7 @@ export interface components {
         "analytics.v1.AnalyticsLocalSaleClustersItemsInfoRequest.SortBy.Enum": "IMPACT_SHARE" | "LOCALITY" | "OVERPAYMENT_TOTAL" | "OVERPAYMENT_NON_LOCAL" | "OVERPAYMENT_DELTA";
         /**
          * @description Направление сортировки:
-         *     - `ASC` — во возрастанию;
+         *     - `ASC` — по возрастанию;
          *     - `DESC` — по убыванию.
          * @enum {string}
          */
@@ -35785,7 +35785,7 @@ export interface components {
         "analytics.v1.AnalyticsLocalSaleItemsClustersInfoRequest.SortBy.Enum": "IMPACT_SHARE" | "LOCALITY" | "OVERPAYMENT_TOTAL" | "OVERPAYMENT_NON_LOCAL" | "OVERPAYMENT_DELTA";
         /**
          * @description Направление сортировки:
-         *     - `ASC` — во возрастанию;
+         *     - `ASC` — по возрастанию;
          *     - `DESC` — по убыванию.
          * @enum {string}
          */
@@ -40276,7 +40276,7 @@ export interface components {
              *     - `INVALID` — неверный статус;
              *     - `INCOMPATIBLE_WAREHOUSE` — неверный идентификатор склада;
              *     - `INVALID_BARCODE` — штрихкод не указан;
-             *     - `MULTIPLICITY`— количество товара не кратно упаковке;
+             *     - `MULTIPLICITY` — количество товара не кратно упаковке;
              *     - `NO_PRICE` — цена не указана;
              *     - `BANNED` — товар заблокирован;
              *     - `ZERO_QUANTITY` — количество товара не может быть 0;
@@ -42804,7 +42804,7 @@ export interface components {
             /**
              * @description Укажите до 14 метрик. Если их будет больше, вы получите ошибку с кодом `InvalidArgument`.
              *
-             *     Список метриĸ, по ĸоторым будет сформирован отчёт.
+             *     Список метрик, по которым будет сформирован отчёт.
              *
              *     Метрики, доступные всем продавцам:
              *       - `revenue` — заказано на сумму,
@@ -43630,7 +43630,7 @@ export interface components {
          *     - `DELIVERY_TYPE_FOR_PREORDER` — тип доставки недоступен для предзаказа;
          *     - `CROSS_BORDER_PICKUP` — CrossBorder-товары не доставляются в пункты выдачи;
          *     - `ORDER_CUSTOMS_TYPES` — ограничения на таможенные типы;
-         *     - `PACKAGE_MAX_COST` — ограничение на максимальную стоимость посылки,учитывается стоимость товаров и их доставки;
+         *     - `PACKAGE_MAX_COST` — ограничение на максимальную стоимость посылки, учитывается стоимость товаров и их доставки;
          *     - `SUPER_ECONOM` — недоступный «суперэконом»;
          *     - `ECONOM_NOT_FULL_QUANT` — неполный квант;
          *     - `EMPTY_DELIVERY_METHODS` — нет доступных способов доставки;
@@ -44284,7 +44284,7 @@ export interface components {
              * @description Идентификатор экземпляра.
              */
             exemplar_id?: number;
-            /** @description Cписок маркировок выданных покупателям экземпляров. */
+            /** @description Список маркировок выданных покупателям экземпляров. */
             mandatory_marks?: string[];
             /** @description Идентификатор отправления. */
             posting_number?: string;
@@ -46757,7 +46757,7 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
-            /** @description Лимиты на ассортмент, создание и обновление товаров */
+            /** @description Лимиты на ассортимент, создание и обновление товаров */
             200: {
                 headers: {
                     [name: string]: unknown;
@@ -48749,7 +48749,7 @@ export interface operations {
                  * @example {
                  *       "action_id": 63337,
                  *       "limit": 10,
-                 *       "last_id": "bnVсbA==123123das"
+                 *       "last_id": "bnVcbA==123123das"
                  *     }
                  */
                 "application/json": components["schemas"]["seller_apiGetSellerProductV1Request"];
@@ -48784,7 +48784,7 @@ export interface operations {
                      *           }
                      *         ],
                      *         "total": 2,
-                     *         "last_id": "bnVсbA=="
+                     *         "last_id": "bnVcbA=="
                      *       }
                      *     }
                      */
@@ -48953,7 +48953,7 @@ export interface operations {
                  * @example {
                  *       "action_id": 66011,
                  *       "limit": 10,
-                 *       "last_id": "bnVсbA=="
+                 *       "last_id": "bnVcbA=="
                  *     }
                  */
                 "application/json": components["schemas"]["seller_apiGetSellerProductV1Request"];
@@ -48988,7 +48988,7 @@ export interface operations {
                      *           }
                      *         ],
                      *         "total": 263,
-                     *         "last_id": "bnVсbA=="
+                     *         "last_id": "bnVcbA=="
                      *       }
                      *     }
                      */
@@ -51298,7 +51298,7 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
-            /** @description Cправочник типов соответствия требованиям */
+            /** @description Справочник типов соответствия требованиям */
             200: {
                 headers: {
                     [name: string]: unknown;
@@ -65316,7 +65316,7 @@ export interface operations {
                      *           "moderate_image_status": "SUCCESS",
                      *           "user": {
                      *             "id": "115568",
-                     *             "type": "Сustomer"
+                     *             "type": "Customer"
                      *           }
                      *         }
                      *       ]
@@ -73898,7 +73898,7 @@ export interface operations {
                      * @example {
                      *       "products": [
                      *         {
-                     *           "produсt_id": "14903",
+                     *           "product_id": "14903",
                      *           "offer_id": "PS0007",
                      *           "sku": "146279508",
                      *           "name": "Ароматизатор / Масло для бани / Эфирное масло \"Пихта\", 250 мл",
@@ -74002,7 +74002,7 @@ export interface operations {
                      * @example {
                      *       "products": [
                      *         {
-                     *           "produсt_id": "14903",
+                     *           "product_id": "14903",
                      *           "offer_id": "PS0007",
                      *           "sku": "146279508",
                      *           "name": "Ароматизатор / Масло для бани / Эфирное масло \"Пихта\", 250 мл",

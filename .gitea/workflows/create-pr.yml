@@ -13,7 +13,7 @@ jobs:
     steps:
       - name: Open a Gitea pull request
         env:
-          GITEA_TOKEN: ${{ secrets.GITEA_TOKEN }}
+          REPOSITORY_ACCESS_TOKEN: ${{ secrets.REPOSITORY_ACCESS_TOKEN }}
           GITEA_API_URL: ${{ github.api_url }}
           REPOSITORY: ${{ github.repository }}
           HEAD_BRANCH: ${{ github.ref_name }}
@@ -45,7 +45,7 @@ jobs:
                   'body': '\n'.join(body),
               }).encode('utf-8'),
               headers={
-                  'Authorization': f"token {os.environ['GITEA_TOKEN']}",
+                  'Authorization': f"token {os.environ['REPOSITORY_ACCESS_TOKEN']}",
                   'Content-Type': 'application/json',
               },
           )

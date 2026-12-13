@@ -49,12 +49,8 @@ function branchExists(name) {
   }
 }
 
-function remoteBranchExists(name) {
-  try {
-    return git('ls-remote', '--heads', 'origin', name) !== '';
-  } catch {
-    return false;
-  }
+function remoteBranchExists(remote, name) {
+  return git('ls-remote', '--heads', '--', remote, `refs/heads/${name}`) !== '';
 }
 
 // --- The base branch ---
@@ -73,6 +69,19 @@ if (baseBranch !== 'main') {
       'will carry every commit of the base branch; close its pull request without merging.',
   );
 }
+
+const [remote, upstreamRef] = git(
+  'for-each-ref', '--format=%(upstream:remotename)%09%(upstream:remoteref)', 'refs/heads/main',
+).split('\t');
+if (!remote || remote === '.' || upstreamRef !== 'refs/heads/main') {
+  fail('configure main to track <remote>/main: git branch --set-upstream-to=<remote>/main main');
+}
+
+const pushUrls = git('remote', 'get-url', '--push', '--all', '--', remote).split('\n');
+const pushTargets = pushUrls.map((url) => url
+  .replace(/^([a-z][a-z0-9+.-]*:\/\/)[^/@]*@/i, '$1')
+  .replace(/[?#].*$/, ''));
+console.log(`api-sync: remote ${remote} (${pushTargets.join(', ')}).`);
 
 // --- The fresh snapshot ---
 
@@ -99,12 +108,11 @@ const currentBranch = git('rev-parse', '--abbrev-ref', 'HEAD');
 if (currentBranch !== baseBranch) {
   fail(`expected to start from ${baseBranch}, found ${currentBranch}.`);
 }
-// main must always be up to date with origin (and fail loudly when origin is
-// unreachable); a test base branch may exist only locally — skip the pull.
-if (baseBranch === 'main' || remoteBranchExists(baseBranch)) {
-  run('git', ['pull', '--ff-only', 'origin', baseBranch]);
+// A test branch can exist only locally. The main branch always requires a pull.
+if (baseBranch === 'main' || remoteBranchExists(remote, baseBranch)) {
+  run('git', ['pull', '--ff-only', '--', remote, `refs/heads/${baseBranch}`], { shell: false });
 } else {
-  console.warn(`api-sync: origin has no branch ${baseBranch}; skipping the pull.`);
+  console.warn(`api-sync: ${remote} has no branch ${baseBranch}; skipping the pull.`);
 }
 
 // --- The previous surface, from the manifest committed at HEAD ---
@@ -231,10 +239,11 @@ try {
 if (noPush) {
   console.log(`api-sync: branch ${branch} is ready (push skipped, --no-push).`);
 } else {
-  run('git', ['push', '-u', 'origin', branch], {
+  run('git', ['push', '-u', '--', remote, branch], {
+    shell: false,
     onFail: () =>
       console.error(
-        `api-sync: the commit is in place; retry with \`git push -u origin ${branch}\`.`,
+        `api-sync: the commit is in place. Retry pushing ${branch} to ${remote}.`,
       ),
   });
   console.log(`api-sync: branch ${branch} is pushed; CI opens the pull request.`);
