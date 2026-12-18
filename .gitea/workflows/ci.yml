@@ -51,3 +51,73 @@ jobs:
         run: |
           docker run --rm --volume "$PWD:/workspace:ro" --workdir /workspace \
             node:18-bookworm-slim node scripts/runtime-smoke.mjs
+
+  release-tag:
+    needs: [test, runtime-node18]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: artefact
+    steps:
+      - uses: builtin:checkout
+        with:
+          ref: ${{ github.sha }}
+      - name: Create the release tag if missing
+        env:
+          REPOSITORY_ACCESS_TOKEN: ${{ secrets.REPOSITORY_ACCESS_TOKEN }}
+          GITEA_API_URL: ${{ github.api_url }}
+          REPOSITORY: ${{ github.repository }}
+          RELEASE_COMMIT: ${{ github.sha }}
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          import re
+          import subprocess
+          from pathlib import Path
+          from urllib.error import HTTPError
+          from urllib.request import Request, urlopen
+
+          version = json.loads(Path('package.json').read_text(encoding='utf-8'))['version']
+          if not re.fullmatch(r'(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)', version):
+              raise SystemExit(f'Invalid release version: {version}')
+
+          tag = f'v{version}'
+          commit = os.environ['RELEASE_COMMIT']
+          tags_url = f"{os.environ['GITEA_API_URL'].rstrip('/')}/repos/{os.environ['REPOSITORY']}/tags"
+          headers = {
+              'Authorization': f"token {os.environ['REPOSITORY_ACCESS_TOKEN']}",
+              'Content-Type': 'application/json',
+          }
+
+          def tag_exists():
+              try:
+                  with urlopen(Request(f'{tags_url}/{tag}', headers=headers), timeout=15):
+                      return True
+              except HTTPError as error:
+                  if error.code == 404:
+                      return False
+                  raise
+
+          if tag_exists():
+              print(f'{tag} already exists; nothing to release.')
+              raise SystemExit(0)
+
+          subprocess.run([
+              'docker', 'run', '--rm', '--volume', f'{Path.cwd()}:/workspace:ro',
+              '--workdir', '/workspace', 'node:24-bookworm-slim',
+              'node', 'scripts/extract-changelog.mjs', version,
+          ], check=True, stdout=subprocess.DEVNULL)
+
+          request = Request(
+              tags_url,
+              data=json.dumps({'tag_name': tag, 'target': commit}).encode('utf-8'),
+              headers=headers,
+          )
+          try:
+              with urlopen(request, timeout=15):
+                  print(f'Created {tag} at {commit}.')
+          except HTTPError as error:
+              if error.code == 409 and tag_exists():
+                  print(f'{tag} already exists; nothing to release.')
+              else:
+                  raise
+          PY
