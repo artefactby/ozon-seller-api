@@ -5,6 +5,35 @@
 Формат основан на [Keep a Changelog](https://keepachangelog.com/ru/1.1.0/),
 версии следуют [Semantic Versioning](https://semver.org/lang/ru/).
 
+## [0.28.0] - 2026-12-18
+
+Синхронизация снимка OpenAPI Seller API от 18 декабря 2026 с обновлениями Ozon от 14 и 17 декабря 2026.
+
+Пути: 500 → 498 (+0 / −2). Схемы: 2395 → 2382 (+0 / −13).
+Рантайм клиента не менялся (`http-methods` без изменений).
+
+### Removed
+
+- Инструмент «Скидка от количества» отключён. Замены в обновлении нет.
+  - `POST /v1/product/stairway-discount/by-quantity/get` — информация о скидке. Запрос: обязательный `skus` (`string[]`). Ответ: `stairways` (`enabled`, `sku`, `stairway.steps` с `discount`, `quantity`, `step`, `status`: `IN_PROCESS`, `ERROR`, `SUCCESS`).
+  - `POST /v1/product/stairway-discount/by-quantity/set` — установить или удалить скидку. Запрос: обязательный `stairways` (`enabled`, `sku`, `stairway.steps` с обязательными `discount`, `quantity`, `step`), необязательный `suppress_warnings`. Ответ: `accepted`, `errors`, `warnings`.
+
+### Changed
+
+- В описании `accruals.posting.products.commission.bonus` ответа `/v1/finance/accrual/by-day` добавлено: если дата в запросе позже 1 декабря 2026 года, вернётся `null`. Тип поля остаётся необязательный `money.MoneyBonus` (`amount`, `currency`).
+- В описании `cashflows.returns.amount_details.points_for_discounts` и `cashflows.sales.amount_details.points_for_discounts` ответа `/v1/finance/balance` добавлено то же условие по периоду запроса. Тип обоих полей остаётся необязательный `string`.
+- В описании `supply_check_lists.edit_deadline_expire_rule.satisfied` ответа `/v1/cargoes/rules/get` значение `true` означает, что крайний срок для редактирования уже наступил. Прежняя формулировка: крайний срок не наступил. Тип поля остаётся необязательный `boolean`.
+
+### Breaking
+
+- Вызовы `/v1/product/stairway-discount/by-quantity/get` и `/v1/product/stairway-discount/by-quantity/set` больше не входят в карту типов. Вместе с путями удалены 13 схем этих методов, включая `StatusEnum` (`IN_PROCESS`, `ERROR`, `SUCCESS`) и `ErrorData`. Замены нет.
+
+### Notes
+
+- Смена формулировки `satisfied` у `/v1/cargoes/rules/get` в обновлениях от 14 и 17 декабря не названа.
+- В описаниях `bonus` и `points_for_discounts` указан `null`, в сгенерированном типе `null` не добавлен.
+- `npm audit fix` закрыл критическую уязвимость dev-зависимости `vite` 8.3.5 (GHSA-p4f5-76q4-ffq7, удалённое выполнение кода на dev-сервере, открытом в сеть). В lockfile `vite` 8.4.4 и `rolldown` 1.5.1; вместе с ними обновлены `postcss` до 8.5.35 и `source-map-js` до 1.3.0. В публикуемый пакет эти зависимости не входят.
+
 ## [0.27.2] - 2026-12-13
 
 Синхронизация снимка OpenAPI Seller API от 13 декабря 2026. Обновление Ozon от 9 декабря новых изменений спецификации не содержит.

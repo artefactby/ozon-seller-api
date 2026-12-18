@@ -7096,50 +7096,6 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/v1/product/stairway-discount/by-quantity/set": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /**
-         * Управлять скидкой от количества
-         * @description Устанавливает или удаляет скидку на товар в зависимости от его количества в заказе.
-         *
-         *     Вы можете оставить обратную связь о работе метода в [комментариях](https://dev.ozon.ru/community/1719-Novye-metody-dlia-raboty-so-skidkoi-ot-kolichestva/) в сообществе разработчиков Ozon for dev.
-         */
-        post: operations["ProductAPI_SetProductStairwayDiscountByQuantity"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/v1/product/stairway-discount/by-quantity/get": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /**
-         * Получить информацию о скидке от количества
-         * @description Возвращает информацию о скидке на товар в зависимости от его количества в заказе.
-         *
-         *     Вы можете оставить обратную связь о работе метода в [комментариях](https://dev.ozon.ru/community/1719-Novye-metody-dlia-raboty-so-skidkoi-ot-kolichestva/) в сообществе разработчиков Ozon for dev.
-         */
-        post: operations["ProductAPI_GetProductStairwayDiscountByQuantity"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
     "/v2/actions/discounts-task/list": {
         parameters: {
             query?: never;
@@ -20913,7 +20869,7 @@ export interface components {
             is_applicable?: boolean;
             /** @description `true`, если правило обязательно для текущей поставки. */
             is_required?: boolean;
-            /** @description `true`, если крайний срок для редактирования не наступил. */
+            /** @description `true`, если крайний срок для редактирования уже наступил. */
             satisfied?: boolean;
         };
         /** @description Правило указания сроков годности для товаров. */
@@ -29732,7 +29688,7 @@ export interface components {
         /** @description Детализация суммы возвратов. */
         GetFinanceBalanceV1ResponseReturnsDetails: {
             partner_programs?: components["schemas"]["v1GetFinanceBalanceV1ResponsePartnerMoney"];
-            /** @description Баллы за скидки. */
+            /** @description Баллы за скидки. Если период в запросе позже 1 декабря 2026 года, вернётся `null`. */
             points_for_discounts?: string;
             revenue?: components["schemas"]["v1GetFinanceBalanceV1ResponseRevenueMoney"];
         };
@@ -29765,7 +29721,7 @@ export interface components {
         /** @description Детализация суммы продаж. */
         GetFinanceBalanceV1ResponseSalesDetails: {
             partner_programs?: components["schemas"]["v1GetFinanceBalanceV1ResponsePartnerMoney"];
-            /** @description Баллы за скидки. */
+            /** @description Баллы за скидки. Если период в запросе позже 1 декабря 2026 года, вернётся `null`. */
             points_for_discounts?: string;
             revenue?: components["schemas"]["v1GetFinanceBalanceV1ResponseRevenueMoney"];
         };
@@ -34035,126 +33991,6 @@ export interface components {
             /** @description Информация о товарах. */
             returns_summary_report_rows?: components["schemas"]["v1GetSupplierReturnsSummaryReportResponseRow"][];
         };
-        v1SetProductStairwayDiscountByQuantityRequestStairwaysStairwayStep: {
-            /**
-             * Format: int64
-             * @description Размер скидки в процентах.
-             */
-            discount: number;
-            /**
-             * Format: int64
-             * @description Количество товаров в заказе для применения скидки.
-             */
-            quantity: number;
-            /**
-             * Format: int64
-             * @description Уровень скидки.
-             */
-            step: number;
-        };
-        /** @description Информация об уровне скидки от количества. */
-        v1SetProductStairwayDiscountByQuantityRequestStairwaysStairway: {
-            /** @description Информация об уровнях скидки. Количество уровней — от 1 до 4. */
-            steps: components["schemas"]["v1SetProductStairwayDiscountByQuantityRequestStairwaysStairwayStep"][];
-        };
-        /** @description Информация о скидке от количества по конкретному товару. */
-        v1SetProductStairwayDiscountByQuantityRequestStairways: {
-            /** @description `true`, чтобы включить скидку. */
-            enabled: boolean;
-            /**
-             * Format: int64
-             * @description Идентификатор товара в системе Ozon — SKU.
-             */
-            sku: number;
-            stairway: components["schemas"]["v1SetProductStairwayDiscountByQuantityRequestStairwaysStairway"];
-        };
-        v1SetProductStairwayDiscountByQuantityRequest: {
-            /** @description Информация о скидке от количества по товарам. */
-            stairways: components["schemas"]["v1SetProductStairwayDiscountByQuantityRequestStairways"][];
-            /** @description Передайте `true`, чтобы игнорировать предупреждения и установить скидку. */
-            suppress_warnings?: boolean;
-        };
-        ErrorData: {
-            /** @description Код. */
-            code?: string;
-            /** @description Причина. */
-            field?: string;
-            /** @description Текстовое описание. */
-            message?: string;
-            /**
-             * Format: int64
-             * @description Уровень скидки.
-             */
-            step?: number;
-            /** @description Значение поля с ошибкой. */
-            value?: string;
-        };
-        v1SetProductStairwayDiscountByQuantityResponseError: {
-            /** @description Описание ошибки или предупреждения. */
-            data?: components["schemas"]["ErrorData"][];
-            /**
-             * Format: int64
-             * @description Идентификатор товара в системе Ozon — SKU.
-             */
-            sku?: number;
-        };
-        v1SetProductStairwayDiscountByQuantityResponse: {
-            /** @description `true`, если запрос принят. Используйте метод [/v1/product/stairway-discount/by-quantity/get](#operation/ProductAPI_GetProductStairwayDiscountByQuantity), чтобы узнать результат изменения скидки. */
-            accepted?: boolean;
-            /** @description Описание ошибок. */
-            errors?: components["schemas"]["v1SetProductStairwayDiscountByQuantityResponseError"][];
-            /** @description Описание предупреждения. */
-            warnings?: components["schemas"]["v1SetProductStairwayDiscountByQuantityResponseError"][];
-        };
-        v1GetProductStairwayDiscountByQuantityRequest: {
-            /** @description Список идентификаторов товара в системе Ozon — SKU. */
-            skus: string[];
-        };
-        v1GetProductStairwayDiscountByQuantityResponseStairwaysStairwayStep: {
-            /**
-             * Format: int64
-             * @description Размер скидки в процентах.
-             */
-            discount?: number;
-            /**
-             * Format: int64
-             * @description Количество товара в заказе для применения скидки.
-             */
-            quantity?: number;
-            /**
-             * Format: int64
-             * @description Уровень скидки.
-             */
-            step?: number;
-        };
-        /** @description Информация об уровне скидки от количества. */
-        v1GetProductStairwayDiscountByQuantityResponseStairwaysStairway: {
-            /** @description Информация об уровнях скидки. */
-            steps?: components["schemas"]["v1GetProductStairwayDiscountByQuantityResponseStairwaysStairwayStep"][];
-        };
-        /**
-         * @description Статус изменения скидки от количества. Возможные значения:
-         *     - `ERROR` — ошибка при изменении скидки. Вызовите метод [/v1/product/stairway-discount/by-quantity/set](#operation/ProductAPI_SetProductStairwayDiscountByQuantity) ещё раз.
-         *     - `IN_PROCESS` — изменение в процессе.
-         *     - `SUCCESS` — изменение скидки применено к товару.
-         * @enum {string}
-         */
-        StatusEnum: "IN_PROCESS" | "ERROR" | "SUCCESS";
-        v1GetProductStairwayDiscountByQuantityResponseStairways: {
-            /** @description `true`, если скидка от количества включена. */
-            enabled?: boolean;
-            /**
-             * Format: int64
-             * @description Идентификатор товара в системе Ozon — SKU.
-             */
-            sku?: number;
-            stairway?: components["schemas"]["v1GetProductStairwayDiscountByQuantityResponseStairwaysStairway"];
-            status?: components["schemas"]["StatusEnum"];
-        };
-        v1GetProductStairwayDiscountByQuantityResponse: {
-            /** @description Информация о скидке от количества по конкретному товару. */
-            stairways?: components["schemas"]["v1GetProductStairwayDiscountByQuantityResponseStairways"][];
-        };
         /**
          * @description Статус заявки на скидку:
          *       - `ALL` — все статусы,
@@ -34819,7 +34655,7 @@ export interface components {
              */
             type_id?: number;
         };
-        /** @description Начислено баллов за скидки. */
+        /** @description Начислено баллов за скидки. Если дата в запросе позже 1 декабря 2026 года, вернётся `null`. */
         "money.MoneyBonus": {
             /** @description Сумма. Значение может быть отрицательным. */
             amount?: string;
@@ -69440,154 +69276,6 @@ export interface operations {
             };
             /** @description Ошибка */
             default: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["rpcStatus"];
-                };
-            };
-        };
-    };
-    ProductAPI_SetProductStairwayDiscountByQuantity: {
-        parameters: {
-            query?: never;
-            header: {
-                /** @description Идентификатор клиента. */
-                "Client-Id": components["parameters"]["Client-Id"];
-                /** @description API-ключ. */
-                "Api-Key": components["parameters"]["Api-Key"];
-            };
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["v1SetProductStairwayDiscountByQuantityRequest"];
-            };
-        };
-        responses: {
-            /** @description Настройки скидки изменены */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["v1SetProductStairwayDiscountByQuantityResponse"];
-                };
-            };
-            /** @description Неверный параметр */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["rpcStatus"];
-                };
-            };
-            /** @description Доступ запрещён */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["rpcStatus"];
-                };
-            };
-            /** @description Ответ не найден */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["rpcStatus"];
-                };
-            };
-            /** @description Конфликт запроса */
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["rpcStatus"];
-                };
-            };
-            /** @description Внутренняя ошибка сервера */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["rpcStatus"];
-                };
-            };
-        };
-    };
-    ProductAPI_GetProductStairwayDiscountByQuantity: {
-        parameters: {
-            query?: never;
-            header: {
-                /** @description Идентификатор клиента. */
-                "Client-Id": components["parameters"]["Client-Id"];
-                /** @description API-ключ. */
-                "Api-Key": components["parameters"]["Api-Key"];
-            };
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["v1GetProductStairwayDiscountByQuantityRequest"];
-            };
-        };
-        responses: {
-            /** @description Информация получена */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["v1GetProductStairwayDiscountByQuantityResponse"];
-                };
-            };
-            /** @description Неверный параметр */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["rpcStatus"];
-                };
-            };
-            /** @description Доступ запрещён */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["rpcStatus"];
-                };
-            };
-            /** @description Ответ не найден */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["rpcStatus"];
-                };
-            };
-            /** @description Конфликт запроса */
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["rpcStatus"];
-                };
-            };
-            /** @description Внутренняя ошибка сервера */
-            500: {
                 headers: {
                     [name: string]: unknown;
                 };
