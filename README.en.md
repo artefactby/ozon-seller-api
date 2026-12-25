@@ -50,6 +50,27 @@ npm install artefactby-ozon-seller-api
 One client instance is bound to one Client-Id. The package never reads credentials from
 the environment on its own — pass them to the constructor explicitly.
 
+## Versioning
+
+**Important.** This package deliberately keeps its major version at zero (`0.x.x`)
+to protect your projects from automatic updates that introduce breaking changes.
+Choose when to upgrade based on your readiness and actual needs.
+
+Ozon changes its API frequently. Almost every week, scheduled updates break
+backward compatibility by removing old endpoints, changing schemas, and so on.
+If the package moved to `1.0.0`, following SemVer would mean bumping its
+major version regularly.
+
+That's why the package stays at `0.x.x` and follows the rules below.
+
+- **Patch** — any backward-compatible changes, including new endpoints.
+- **Minor** — changes that break backward compatibility.
+- **Major** – not used.
+
+When the major version is zero, the `^` range is more restrictive.
+For example, with `^0.29.0`, `npm update` will only update the package
+within `0.29.x`. Upgrading to `0.30.0` requires an explicit decision on your part.
+
 ## Rate limiting
 
 Ozon answers 429 with `Retry-After` when a limit is exceeded and blocks a method for a
