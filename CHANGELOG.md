@@ -5,6 +5,37 @@
 Формат основан на [Keep a Changelog](https://keepachangelog.com/ru/1.1.0/),
 версии следуют [Semantic Versioning](https://semver.org/lang/ru/).
 
+## [0.29.0] - 2026-12-25
+
+Синхронизация снимка OpenAPI Seller API от 25 декабря 2026 с обновлениями Ozon от 22 и 25 декабря 2026.
+
+Пути: 498 → 498 (+0 / −0). Схемы: 2382 → 2391 (+9 / −0).
+Рантайм клиента не менялся (`http-methods` без изменений).
+
+### Added
+
+- Необязательные `tariffication_fact` и `tariffication_tariffs` в ответах отправлений FBS.
+  - `postings.tariffication_fact` и `postings.tariffication_tariffs` в ответах `/v4/posting/fbs/unfulfilled/list` и `/v4/posting/fbs/list`;
+  - `result.tariffication_fact` и `result.tariffication_tariffs` в ответе `/v3/posting/fbs/get`.
+  `tariffication_fact` — информация о фактической тарификации. Поля необязательные: `defect_types` (`string[]`, типы дефектов отправления, за которые начислили штраф), `extra_discount_rate` (`number | null`, дополнительная скидка за раннюю отгрузку в процентах; если `null`, дополнительной скидки нет), `min_comission` (`amount`, `currency` — минимальная сумма тарификации), `tariff_rate` (`number`, процент тарификации), `tariff_type` (`string`).
+  `tariffication_tariffs` — информация о предварительной тарификации. Поля необязательные: `base_tariff` (`amount` с `amount` и `currency`, `tariff_rate`, `tariff_type`: `sla_discount` — скидка, `sla_no_discount` — нет скидки, `sla_comission` — комиссия) и `extra_discount` (`amount`, `deadline_at` `date-time`, `tariff_rate` — дополнительная скидка в процентах).
+- Необязательный `language` в запросах `/v1/fbp/act-from/create` и `/v1/fbp/act-from/get`. Значения: `RU` — русский, `EN` — английский, `TR` — турецкий, `ZH_HANS` — китайский. По умолчанию `RU`. Обязательные поля запросов не менялись: `supply_id` у create, `file_uuid` у get.
+
+### Changed
+
+- В примерах JSON хост ссылок сменился с `ir.ozone.ru` на `ir-11.ozone.ru`. Типы полей не менялись.
+  - `/v1/description-category/attribute/values`: `picture`;
+  - `/v4/product/info/attributes`: `primary_image` и `images`;
+  - `/v1/posting/fbs/package-label/get`: `file_url`;
+  - `/v1/report/info` и `/v1/report/list`: `file`.
+
+### Notes
+
+- Все пункты обновлений от 22 и 25 декабря отражены в снимке.
+- Смена хоста в примерах в обновлениях от 22 и 25 декабря не названа.
+- В описании `base_tariff.tariff_type` значение комиссии записано как `sla_comission`. В примерах ответов стоит `sla_commission`. Тип поля остаётся `string`.
+- У `tariffication_fact.tariff_type` перечень значений в описании не задан. В примерах используется `sla_commission`.
+
 ## [0.28.0] - 2026-12-18
 
 Синхронизация снимка OpenAPI Seller API от 18 декабря 2026 с обновлениями Ozon от 14 и 17 декабря 2026.
