@@ -25421,6 +25421,31 @@ export interface components {
             /** @description Тип тарификации через время из параметра `next_tariff_starts_at` — скидка или надбавка. */
             next_tariff_type?: string;
         };
+        /** @description Минимальная сумма тарификации. */
+        "money.Money.Min_comission": {
+            /** @description Сумма. */
+            amount?: string;
+            /** @description Валюта. */
+            currency?: string;
+        };
+        /** @description Информация о фактической тарификации. */
+        "posting.v3.FbsPostingDetail.TarifficationFact": {
+            /** @description Типы дефектов отправления, за которые начислили штраф. */
+            defect_types?: string[];
+            /**
+             * Format: double
+             * @description Дополнительная скидка за раннюю отгрузку в процентах. Если `null`, дополнительной скидки нет.
+             */
+            extra_discount_rate?: number | null;
+            min_comission?: components["schemas"]["money.Money.Min_comission"];
+            /**
+             * Format: double
+             * @description Процент тарификации.
+             */
+            tariff_rate?: number;
+            /** @description Тип тарификации. */
+            tariff_type?: string;
+        };
         "posting.v4.PostingFbsUnfulfilledListResponse.Postings.TarifficationStep": {
             min_charge?: components["schemas"]["money.Money.Current_tariff_min_charge"];
             tariff_charge?: components["schemas"]["money.Money.Current_tariff_charge"];
@@ -25436,6 +25461,55 @@ export interface components {
             tariff_rate?: number;
             /** @description Тип тарификации. */
             tariff_type?: string;
+        };
+        /** @description Сумма тарификации. */
+        "money.Money.Amount": {
+            /** @description Сумма. */
+            amount?: string;
+            /** @description Валюта. */
+            currency?: string;
+        };
+        /** @description Основной тариф. */
+        "posting.v3.FbsPostingDetail.TarifficationTariffs.TarifficationBaseTariff": {
+            amount?: components["schemas"]["money.Money.Amount"];
+            /**
+             * Format: double
+             * @description Процент тарификации.
+             */
+            tariff_rate?: number;
+            /**
+             * @description Тип тарификации:
+             *     - `sla_discount` — скидка;
+             *     - `sla_no_discount` — нет скидки;
+             *     - `sla_comission` — комиссия.
+             */
+            tariff_type?: string;
+        };
+        /** @description Сумма дополнительной скидки. */
+        "money.Money.ExtraDiscount.Amount": {
+            /** @description Сумма. */
+            amount?: string;
+            /** @description Валюта. */
+            currency?: string;
+        };
+        /** @description Дополнительная скидка за раннюю отгрузку. */
+        "posting.v3.FbsPostingDetail.TarifficationTariffs.TarifficationExtraDiscount": {
+            amount?: components["schemas"]["money.Money.ExtraDiscount.Amount"];
+            /**
+             * Format: date-time
+             * @description Дата и время, до которых действует дополнительная скидка.
+             */
+            deadline_at?: string;
+            /**
+             * Format: double
+             * @description Дополнительная скидка в процентах.
+             */
+            tariff_rate?: number;
+        };
+        /** @description Информация о предварительной тарификации. */
+        "posting.v3.FbsPostingDetail.TarifficationTariffs": {
+            base_tariff?: components["schemas"]["posting.v3.FbsPostingDetail.TarifficationTariffs.TarifficationBaseTariff"];
+            extra_discount?: components["schemas"]["posting.v3.FbsPostingDetail.TarifficationTariffs.TarifficationExtraDiscount"];
         };
         "posting.v4.PostingFbsUnfulfilledListResponse.Postings": {
             addressee?: components["schemas"]["posting.v4.PostingFbsUnfulfilledListResponse.Postings.Addressee"];
@@ -25642,8 +25716,10 @@ export interface components {
              */
             substatus?: string;
             tariffication?: components["schemas"]["posting.v4.PostingFbsUnfulfilledListResponse.Postings.Tariffication"];
+            tariffication_fact?: components["schemas"]["posting.v3.FbsPostingDetail.TarifficationFact"];
             /** @description Этапы тарификации. */
             tariffication_steps?: components["schemas"]["posting.v4.PostingFbsUnfulfilledListResponse.Postings.TarifficationStep"][];
+            tariffication_tariffs?: components["schemas"]["posting.v3.FbsPostingDetail.TarifficationTariffs"];
             /**
              * @description Тип интеграции со службой доставки:
              *       - `ozon` — доставка службой Ozon;
@@ -26501,8 +26577,10 @@ export interface components {
              */
             substatus?: string;
             tariffication?: components["schemas"]["posting.v4.PostingFbsListResponse.Postings.Tariffication"];
+            tariffication_fact?: components["schemas"]["posting.v3.FbsPostingDetail.TarifficationFact"];
             /** @description Этапы тарификации. */
             tariffication_steps?: components["schemas"]["posting.v4.PostingFbsListResponse.Postings.TarifficationStep"][];
+            tariffication_tariffs?: components["schemas"]["posting.v3.FbsPostingDetail.TarifficationTariffs"];
             /**
              * @description Тип интеграции со службой доставки:
              *       - `ozon` — доставка службой Ozon;
@@ -27026,8 +27104,10 @@ export interface components {
             /** @description Трек-номер отправления. */
             tracking_number?: string;
             tariffication?: components["schemas"]["v3FbsTariffication"];
+            tariffication_fact?: components["schemas"]["posting.v3.FbsPostingDetail.TarifficationFact"];
             /** @description Этапы тарификации. */
             tariffication_steps?: components["schemas"]["posting.v4.PostingFbsListResponse.Postings.TarifficationStep"][];
+            tariffication_tariffs?: components["schemas"]["posting.v3.FbsPostingDetail.TarifficationTariffs"];
         };
         /** object */
         v3GetFbsPostingResponseV3: {
@@ -40600,9 +40680,20 @@ export interface components {
             /** @description Часовой пояс склада продавца. */
             warehouse_timezone_name?: string;
         };
+        /**
+         * @description Язык ответа:
+         *     - `RU` — русский;
+         *     - `EN` — английский;
+         *     - `TR` — турецкий;
+         *     - `ZH_HANS` — китайский.
+         * @default RU
+         * @enum {string}
+         */
+        "fbp.v1.FbpCreateActRequest.Language.Enum": "RU" | "EN" | "TR" | "ZH_HANS";
         v1FbpCreateActRequest: {
             /** @description Идентификатор поставки. */
             supply_id: string;
+            language?: components["schemas"]["fbp.v1.FbpCreateActRequest.Language.Enum"];
         };
         /** @enum {string} */
         FbpCreateActResponseCreateActErrorReason: "CREATE_ACT_ERROR_REASON_UNSPECIFIED" | "INVALID_ORDER_TYPE";
@@ -40619,9 +40710,20 @@ export interface components {
             /** @description `true`, если в запросе нет ошибок. */
             is_success?: boolean;
         };
+        /**
+         * @description Язык ответа:
+         *     - `RU` — русский;
+         *     - `EN` — английский;
+         *     - `TR` — турецкий;
+         *     - `ZH_HANS` — китайский.
+         * @default RU
+         * @enum {string}
+         */
+        "fbp.v1.FbpCheckActStateRequest.Language.Enum": "RU" | "EN" | "TR" | "ZH_HANS";
         v1FbpCheckActStateRequest: {
             /** @description Идентификатор акта приёмки. */
             file_uuid: string;
+            language?: components["schemas"]["fbp.v1.FbpCheckActStateRequest.Language.Enum"];
         };
         /**
          * @description Ошибка генерации:
@@ -44826,13 +44928,13 @@ export interface operations {
                      *           "id": 5055881,
                      *           "value": "Sunshine",
                      *           "info": "Здоровье и красота",
-                     *           "picture": "https://ir.ozone.ru/s3/multimedia-i/6010930878.jpg"
+                     *           "picture": "https://ir-11.ozone.ru/s3/multimedia-i/6010930878.jpg"
                      *         },
                      *         {
                      *           "id": 5056737,
                      *           "value": "Essence",
                      *           "info": "Красота и здоровье",
-                     *           "picture": "https://ir.ozone.ru/s3/multimedia-v/6088253599.jpg"
+                     *           "picture": "https://ir-11.ozone.ru/s3/multimedia-v/6088253599.jpg"
                      *         }
                      *       ],
                      *       "has_next": true
@@ -46283,15 +46385,15 @@ export interface operations {
                      *           "dimension_unit": "mm",
                      *           "weight": 50,
                      *           "weight_unit": "g",
-                     *           "primary_image": "https://ir.ozone.ru/s3/multimedia-4/6804736960.jpg",
+                     *           "primary_image": "https://ir-11.ozone.ru/s3/multimedia-4/6804736960.jpg",
                      *           "sku": 423434534,
                      *           "model_info": {
                      *             "model_id": 43445453,
                      *             "count": 4
                      *           },
                      *           "images": [
-                     *             "https://ir.ozone.ru/s3/multimedia-4/6804736960.jpg",
-                     *             "https://ir.ozone.ru/s3/multimedia-j/6835412647.jpg"
+                     *             "https://ir-11.ozone.ru/s3/multimedia-4/6804736960.jpg",
+                     *             "https://ir-11.ozone.ru/s3/multimedia-j/6835412647.jpg"
                      *           ],
                      *           "pdf_list": [],
                      *           "attributes": [
@@ -61061,6 +61163,16 @@ export interface operations {
                      *             "products_requiring_weight": []
                      *           },
                      *           "scanit": "ii30525117479",
+                     *           "tariffication_fact": {
+                     *             "min_comission": {
+                     *               "amount": "100",
+                     *               "currency": "RUB"
+                     *             },
+                     *             "tariff_rate": 1,
+                     *             "tariff_type": "sla_commission",
+                     *             "extra_discount_rate": 0,
+                     *             "defect_types": []
+                     *           },
                      *           "tariffication": {
                      *             "current_tariff_rate": 3,
                      *             "current_tariff_type": "commission",
@@ -61077,6 +61189,24 @@ export interface operations {
                      *             "next_tariff_charge": null,
                      *             "next_tariff_min_charge": null,
                      *             "next_tariff_starts_at": null
+                     *           },
+                     *           "tariffication_tariffs": {
+                     *             "base_tariff": {
+                     *               "tariff_rate": 1,
+                     *               "tariff_type": "sla_commission",
+                     *               "amount": {
+                     *                 "amount": "100",
+                     *                 "currency": "RUB"
+                     *               }
+                     *             },
+                     *             "extra_discount": {
+                     *               "tariff_rate": 5,
+                     *               "deadline_at": "2026-04-04T16:59:00Z",
+                     *               "amount": {
+                     *                 "amount": "100",
+                     *                 "currency": "RUB"
+                     *               }
+                     *             }
                      *           },
                      *           "external_order": {
                      *             "is_external": false,
@@ -61812,6 +61942,16 @@ export interface operations {
                      *           "sorting_center": null,
                      *           "status": "awaiting_packaging",
                      *           "substatus": "posting_created",
+                     *           "tariffication_fact": {
+                     *             "min_comission": {
+                     *               "amount": "100",
+                     *               "currency": "RUB"
+                     *             },
+                     *             "tariff_rate": 1,
+                     *             "tariff_type": "sla_commission",
+                     *             "extra_discount_rate": 0,
+                     *             "defect_types": []
+                     *           },
                      *           "tariffication": {
                      *             "current_tariff_charge": {
                      *               "amount": "100.00",
@@ -61834,6 +61974,24 @@ export interface operations {
                      *             "next_tariff_rate": 2.5,
                      *             "next_tariff_starts_at": "2026-05-20T00:00:00.000Z",
                      *             "next_tariff_type": "commission"
+                     *           },
+                     *           "tariffication_tariffs": {
+                     *             "base_tariff": {
+                     *               "tariff_rate": 1,
+                     *               "tariff_type": "sla_commission",
+                     *               "amount": {
+                     *                 "amount": "100",
+                     *                 "currency": "RUB"
+                     *               }
+                     *             },
+                     *             "extra_discount": {
+                     *               "tariff_rate": 5,
+                     *               "deadline_at": "2026-04-04T16:59:00Z",
+                     *               "amount": {
+                     *                 "amount": "100",
+                     *                 "currency": "RUB"
+                     *               }
+                     *             }
                      *           },
                      *           "tariffication_steps": [
                      *             {
@@ -62049,6 +62207,16 @@ export interface operations {
                      *           "currency_code": "RUB",
                      *           "floor": ""
                      *         },
+                     *         "tariffication_fact": {
+                     *           "min_comission": {
+                     *             "amount": "100",
+                     *             "currency": "RUB"
+                     *           },
+                     *           "tariff_rate": 1,
+                     *           "tariff_type": "sla_commission",
+                     *           "extra_discount_rate": 0,
+                     *           "defect_types": []
+                     *         },
                      *         "tariffication": {
                      *           "current_tariff_rate": 1,
                      *           "current_tariff_type": "no_discount",
@@ -62059,6 +62227,24 @@ export interface operations {
                      *           "next_tariff_charge": "50",
                      *           "next_tariff_starts_at": "2026-03-31T09:00:01Z",
                      *           "next_tariff_charge_currency_code": "RUB"
+                     *         },
+                     *         "tariffication_tariffs": {
+                     *           "base_tariff": {
+                     *             "tariff_rate": 1,
+                     *             "tariff_type": "sla_commission",
+                     *             "amount": {
+                     *               "amount": "100",
+                     *               "currency": "RUB"
+                     *             }
+                     *           },
+                     *           "extra_discount": {
+                     *             "tariff_rate": 5,
+                     *             "deadline_at": "2026-04-04T16:59:00Z",
+                     *             "amount": {
+                     *               "amount": "100",
+                     *               "currency": "RUB"
+                     *             }
+                     *           }
                      *         },
                      *         "destination_place_id": 0,
                      *         "destination_place_name": "",
@@ -62976,7 +63162,7 @@ export interface operations {
                      *       "result": {
                      *         "error": "",
                      *         "status": "completed",
-                     *         "file_url": "https://ir.ozone.ru/s3/ord-tmp-12/small_label/ticket-00-0000-0000.pdf",
+                     *         "file_url": "https://ir-11.ozone.ru/s3/ord-tmp-12/small_label/ticket-00-0000-0000.pdf",
                      *         "printed_postings_count": 1,
                      *         "unprinted_postings_count": 0,
                      *         "unprinted_postings": []
@@ -65406,7 +65592,7 @@ export interface operations {
                      *         "status": "success",
                      *         "error": "",
                      *         "expires_at": "2025-11-10T11:16:00.267Z",
-                     *         "file": "https://ir.ozone.ru/s3/item-picture-6/f3/ce/f4ceae54b323213d3e61e59c323bd8e5.csv",
+                     *         "file": "https://ir-11.ozone.ru/s3/item-picture-6/f3/ce/f4ceae54b323213d3e61e59c323bd8e5.csv",
                      *         "report_type": "seller_products",
                      *         "params": {},
                      *         "created_at": "2021-11-25T14:54:55.688260Z"
@@ -65509,7 +65695,7 @@ export interface operations {
                      *             "status": "success",
                      *             "error": "",
                      *             "expires_at": "2025-11-10T11:35:10.028Z",
-                     *             "file": "https://ir.ozone.ru/s3/item-picture-6/f3/ce/f4ceae54b323213d3e61e59c323bd8e5.csvv",
+                     *             "file": "https://ir-11.ozone.ru/s3/item-picture-6/f3/ce/f4ceae54b323213d3e61e59c323bd8e5.csvv",
                      *             "report_type": "seller_products",
                      *             "params": {
                      *               "visibility": "3"
@@ -65520,7 +65706,7 @@ export interface operations {
                      *             "code": "REPORT_seller_products_924336_1720170405_a9ea2f27-a473-4b13-99f9-d0cfcb5b1a69",
                      *             "status": "success",
                      *             "error": "",
-                     *             "file": "https://ir.ozone.ru/s3/item-picture-6/f3/ce/f4ceae54b323213d3e61e59c323bd8e5.csv",
+                     *             "file": "https://ir-11.ozone.ru/s3/item-picture-6/f3/ce/f4ceae54b323213d3e61e59c323bd8e5.csv",
                      *             "report_type": "seller_products",
                      *             "params": {
                      *               "visibility": "3"
