@@ -65,7 +65,7 @@ That's why the package stays at `0.x.x` and follows the rules below.
 
 - **Patch** — any backward-compatible changes, including new endpoints.
 - **Minor** — changes that break backward compatibility.
-- **Major** – not used.
+- **Major** – always `0`.
 
 When the major version is zero, the `^` range is more restrictive.
 For example, with `^0.29.0`, `npm update` will only update the package
