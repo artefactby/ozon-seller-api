@@ -38,7 +38,8 @@ const { items } = await client.request('/v5/product/info/prices', {
   with 429 or "Circle is open" are retried: those the API demonstrably did not process.
   Retrying "just in case" is deliberately not a thing this client does.
 
-This package is not affiliated with Ozon.
+Status: 0.x — the public API may still change between minor releases. Not affiliated
+with Ozon.
 
 ## Installation
 
@@ -48,26 +49,6 @@ npm install artefactby-ozon-seller-api
 
 One client instance is bound to one Client-Id. The package never reads credentials from
 the environment on its own — pass them to the constructor explicitly.
-
-## Versioning and upgrades
-
-The client's types follow Ozon's API specification. If Ozon removes an endpoint or
-makes a request field required, your code may fail type checking after you upgrade
-the client.
-
-We use `0.x.x` so that projects using `^` don't pick up breaking changes
-automatically. We bump the patch version for backward-compatible changes, including
-fixes and new endpoints. If a release includes even one breaking change, we bump
-the minor version.
-
-For example, with `^0.29.0` in `package.json`, npm can install `0.29.1`. To upgrade
-to `0.30.0`, you need to change the version range.
-
-**We recommend upgrading the client manually.** Pin the exact version in
-`package.json` without `^` or `~` so your project gets the same client version
-every time you install dependencies. Before upgrading, check the
-[changelog](./CHANGELOG.md) for changes to the endpoints you use. After upgrading,
-run your project's type checks and tests.
 
 ## Rate limiting
 
